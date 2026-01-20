@@ -228,6 +228,28 @@ def prime_form(pc_set: Iterable[int]) -> Tuple[int, ...]:
     return min(a, b)
 
 
+def transposition_prime_form(pc_set: Iterable[int]) -> Tuple[int, ...]:
+    """Compute a canonical representative under transposition (T) only.
+
+    This corresponds to “rotation equivalence in $\mathbb{Z}_{12}$”: two pc-sets are
+    equivalent iff one is a transposition of the other.
+
+    Notes
+    -----
+    - This is *finer* than Forte's T/I prime form (no inversion folding).
+
+    >>> transposition_prime_form((0, 2, 4, 5, 7, 9, 11)) == transposition_prime_form((0, 2, 3, 5, 7, 9, 10))
+    True
+    >>> transposition_prime_form((0, 2, 4, 5, 7, 9, 11)) == transposition_prime_form((0, 2, 3, 5, 7, 8, 10))
+    False
+    """
+    pcs = tuple(sorted(set(pc_set)))
+    if not pcs:
+        return ()
+    no = best_normal_order(pcs)
+    return _transpose_to_zero(no)
+
+
 def interval_vector(pc_set: Iterable[int]) -> Tuple[int, int, int, int, int, int]:
     """Compute the interval vector (ic1..ic6) for a pc-set.
 
@@ -657,10 +679,24 @@ def pc_set_convert(
 
     Supported reps: 'int', 'tuple', 'frozenset', 'set', 'forte', 'prime'.
 
+    A universal function to translate between different representations of pc-sets:
+    - **`int`**: Bitmap integer (0 to 4095), where bit `i` is set if pitch class `i` is in the set
+    - **`tuple`**: Sorted tuple of pitch classes, e.g., `(0, 4, 7)`
+    - **`frozenset`** / **`set`**: Unordered collection
+    - **`forte`**: Forte name string, e.g., `"4-19"` (only valid for certain sets)
+    - **`prime`**: Prime form tuple (canonical representative of equivalence class)
+
     >>> pc_set_convert(145, 'tuple')
     (0, 4, 7)
+    >>> pc_set_convert((0,4,7), 'int')
+    145
     >>> pc_set_convert((0, 4, 7), 'prime')
     (0, 3, 7)
+    >>> pc_set_convert((0,4,7), 'forte')
+    '3-11'
+    >>> pc_set_convert('3-11', 'prime')
+    (0, 3, 7)
+
     """
 
     def _error(msg: str) -> Any:
@@ -771,6 +807,272 @@ def validate_prime_forms(nodes_df: Optional["Any"] = None) -> Optional["Any"]:
 # --- Dataset builders (nodes + links) ---------------------------------------
 
 
+def _pretty_music_label(name: str, /) -> str:
+    """Make a human-readable label from a snake_case identifier.
+
+    >>> _pretty_music_label('harmonic_minor')
+    'harmonic minor'
+    """
+
+    return name.replace("_", " ")
+
+
+def _sort_by_preference(
+    names: Iterable[str], /, *, preferred: Sequence[str]
+) -> list[str]:
+    """Sort `names` by a preferred ordering, then lexicographically.
+
+    >>> _sort_by_preference(['b', 'a', 'c'], preferred=['c', 'a'])
+    ['c', 'a', 'b']
+    """
+    rank = {name: i for i, name in enumerate(preferred)}
+    return sorted(set(names), key=lambda n: (rank.get(n, 10_000), n))
+
+
+@lru_cache(maxsize=1)
+def _pcset_name_tables() -> (
+    tuple[
+        dict[tuple[int, ...], tuple[str, ...]], dict[tuple[int, ...], tuple[str, ...]]
+    ]
+):
+    """Build lookup tables mapping normalized pcsets to (scale|chord) names.
+
+    The tables are derived from `tonal.notes.scale_quality` and
+    `tonal.notes.chord_quality`, but are cached so building nodes_df stays fast.
+    """
+
+    # Local import keeps atonal.base import-time lightweight.
+    from tonal.notes import scale_quality, chord_quality
+
+    def _mod12_tuple(ints: Iterable[int]) -> tuple[int, ...]:
+        return tuple(sorted({(int(x) % 12) for x in ints}))
+
+    scale_by_pcset: dict[tuple[int, ...], set[str]] = {}
+    for name, pattern in scale_quality.items():
+        pcs = _mod12_tuple(pattern)
+        if 0 not in pcs:
+            continue
+        scale_by_pcset.setdefault(pcs, set()).add(name)
+
+    chord_by_pcset: dict[tuple[int, ...], set[str]] = {}
+    for name, pattern in chord_quality.items():
+        pcs = _mod12_tuple(pattern)
+        if 0 not in pcs:
+            continue
+        chord_by_pcset.setdefault(pcs, set()).add(name)
+
+    return (
+        {k: tuple(sorted(v)) for k, v in scale_by_pcset.items()},
+        {k: tuple(sorted(v)) for k, v in chord_by_pcset.items()},
+    )
+
+
+def _pcset_chord_scale_metadata(pcs: tuple[int, ...], /) -> dict[str, Any]:
+    """Compute chord/scale naming metadata for a pitch-class set.
+
+    The result is designed to be appended to one nodes_df row.
+
+    >>> _pcset_chord_scale_metadata((0, 4, 7))['chord_quality']
+    'maj'
+    >>> _pcset_chord_scale_metadata((0, 2, 4, 5, 7, 9, 11))['scale_quality']
+    'major'
+    """
+
+    if not pcs:
+        return {
+            "chord_quality": None,
+            "chord_quality_alts": None,
+            "chord_quality_label": None,
+            "chord_quality_label_alts": None,
+            "chord_root_pcs": None,
+            "scale_quality": None,
+            "scale_quality_alts": None,
+            "scale_quality_label": None,
+            "scale_quality_label_alts": None,
+            "scale_root_pcs": None,
+            "chord_or_scale": None,
+        }
+
+    scale_table, chord_table = _pcset_name_tables()
+
+    chord_preferred = (
+        "maj13",
+        "13",
+        "maj11",
+        "11",
+        "maj9",
+        "9",
+        "maj7",
+        "7M",
+        "minmaj7",
+        "min7",
+        "m7",
+        "hdim7",
+        "m7b5",
+        "dim7",
+        "7",
+        "6",
+        "min6",
+        "m6",
+        "aug7",
+        "aug",
+        "dim",
+        "min",
+        "m",
+        "maj",
+        "M",
+        "sus2",
+        "sus",
+        "add9",
+        "add2",
+        "",
+    )
+
+    scale_preferred = (
+        "major",
+        "natural_minor",
+        "harmonic_minor",
+        "harmonic_major",
+        "melodic_minor_ascending",
+        "melodic_minor_descending",
+        "major_pentatonic",
+        "minor_pentatonic",
+        "blues",
+        "whole_tone",
+        "hexatonic_major_minor",
+        "diminished",
+        "diminished_half_whole",
+        "altered",
+        "lydian_dominant",
+        "bebop_dominant",
+        "bebop_major",
+        "bebop_minor",
+        "bebop_melodic_minor",
+        "ionian",
+        "dorian",
+        "phrygian",
+        "lydian",
+        "mixolydian",
+        "aeolian",
+        "locrian",
+    )
+
+    chord_roots: dict[str, set[int]] = {}
+    scale_roots: dict[str, set[int]] = {}
+
+    for root in pcs:
+        normalized = tuple(sorted(((p - root) % 12) for p in pcs))
+        chord_names = chord_table.get(normalized)
+        if chord_names:
+            for name in chord_names:
+                chord_roots.setdefault(name, set()).add(root)
+        scale_names = scale_table.get(normalized)
+        if scale_names:
+            for name in scale_names:
+                scale_roots.setdefault(name, set()).add(root)
+
+    chord_names_sorted = _sort_by_preference(
+        chord_roots.keys(), preferred=chord_preferred
+    )
+    scale_names_sorted = _sort_by_preference(
+        scale_roots.keys(), preferred=scale_preferred
+    )
+
+    chord_quality = chord_names_sorted[0] if chord_names_sorted else None
+    chord_quality_alts = (
+        tuple(chord_names_sorted[1:]) if len(chord_names_sorted) > 1 else None
+    )
+    chord_root_pcs = (
+        tuple(sorted(chord_roots[chord_quality])) if chord_quality is not None else None
+    )
+
+    scale_quality = scale_names_sorted[0] if scale_names_sorted else None
+    scale_quality_alts = (
+        tuple(scale_names_sorted[1:]) if len(scale_names_sorted) > 1 else None
+    )
+    scale_root_pcs = (
+        tuple(sorted(scale_roots[scale_quality])) if scale_quality is not None else None
+    )
+
+    chord_label_map = {
+        "": "major triad",
+        "maj": "major triad",
+        "M": "major triad",
+        "min": "minor triad",
+        "m": "minor triad",
+        "dim": "diminished triad",
+        "aug": "augmented triad",
+        "7": "dominant seventh",
+        "7M": "major seventh",
+        "maj7": "major seventh",
+        "min7": "minor seventh",
+        "m7": "minor seventh",
+        "minmaj7": "minor-major seventh",
+        "dim7": "diminished seventh",
+        "hdim7": "half-diminished seventh",
+        "m7b5": "half-diminished seventh",
+        "6": "major sixth",
+        "min6": "minor sixth",
+        "m6": "minor sixth",
+        "9": "dominant ninth",
+        "maj9": "major ninth",
+        "min9": "minor ninth",
+        "11": "dominant eleventh",
+        "maj11": "major eleventh",
+        "min11": "minor eleventh",
+        "13": "dominant thirteenth",
+        "maj13": "major thirteenth",
+        "min13": "minor thirteenth",
+        "sus": "suspended fourth",
+        "sus2": "suspended second",
+        "add9": "add ninth",
+        "add2": "add second",
+    }
+
+    chord_quality_label = (
+        chord_label_map.get(chord_quality) if chord_quality is not None else None
+    )
+    chord_quality_label_alts = (
+        tuple(chord_label_map.get(n, n) for n in chord_quality_alts)
+        if chord_quality_alts is not None
+        else None
+    )
+
+    scale_quality_label = (
+        _pretty_music_label(scale_quality) if scale_quality is not None else None
+    )
+    scale_quality_label_alts = (
+        tuple(_pretty_music_label(n) for n in scale_quality_alts)
+        if scale_quality_alts is not None
+        else None
+    )
+
+    # Choose a single label per user rule.
+    chord_or_scale: Optional[str]
+    if chord_quality_label and not scale_quality_label:
+        chord_or_scale = chord_quality_label
+    elif scale_quality_label and not chord_quality_label:
+        chord_or_scale = scale_quality_label
+    elif chord_quality_label and scale_quality_label:
+        chord_or_scale = chord_quality_label if len(pcs) <= 6 else scale_quality_label
+    else:
+        chord_or_scale = None
+
+    return {
+        "chord_quality": chord_quality,
+        "chord_quality_alts": chord_quality_alts,
+        "chord_quality_label": chord_quality_label,
+        "chord_quality_label_alts": chord_quality_label_alts,
+        "chord_root_pcs": chord_root_pcs,
+        "scale_quality": scale_quality,
+        "scale_quality_alts": scale_quality_alts,
+        "scale_quality_label": scale_quality_label,
+        "scale_quality_label_alts": scale_quality_label_alts,
+        "scale_root_pcs": scale_root_pcs,
+        "chord_or_scale": chord_or_scale,
+    }
+
+
 def pcset_node_row(pc_set: Any, /) -> Dict[str, Any]:
     """Compute a single nodes_df-style row for a pc-set.
 
@@ -803,18 +1105,20 @@ def pcset_node_row(pc_set: Any, /) -> Dict[str, Any]:
     card = len(pcs)
     comp = 4095 ^ n
     pf = prime_form(pcs) if pcs else ()
+    tpf = transposition_prime_form(pcs) if pcs else ()
     iv = interval_vector(pcs) if pcs else (0, 0, 0, 0, 0, 0)
 
     fn = forte_name(pcs)
     z_pf = z_correspondent_prime_form(pf) if pf else None
     inv = max_invariance_degrees(pcs)
 
-    return {
+    row = {
         "id_": n,
         "pcset": pcs,
         "cardinality": card,
         "contains_zero": 0 in pcs,
         "complement_id": comp,
+        "t_prime_form": tpf,
         "prime_form": pf,
         "forte_name": fn,
         "is_forte_set": bool(pcs and pcs == pf and pf in PRIME_TO_FORTE),
@@ -833,6 +1137,9 @@ def pcset_node_row(pc_set: Any, /) -> Dict[str, Any]:
         "best_normal_order": best_normal_order(pcs),
     }
 
+    row.update(_pcset_chord_scale_metadata(pcs))
+    return row
+
 
 def build_pcset_nodes_df() -> "Any":
     """Build nodes_df for all 4096 pc-sets with Forte-style fields.
@@ -847,6 +1154,7 @@ def build_pcset_nodes_df() -> "Any":
         card = len(pcs)
         comp = 4095 ^ n
         pf = prime_form(pcs) if pcs else ()
+        tpf = transposition_prime_form(pcs) if pcs else ()
         iv = interval_vector(pcs) if pcs else (0, 0, 0, 0, 0, 0)
 
         fn = forte_name(pcs)
@@ -855,34 +1163,40 @@ def build_pcset_nodes_df() -> "Any":
         inv = max_invariance_degrees(pcs)
 
         rows.append(
-            {
-                "id_": n,
-                "pcset": pcs,
-                "cardinality": card,
-                "contains_zero": 0 in pcs,
-                "complement_id": comp,
-                "prime_form": pf,
-                "forte_name": fn,
-                "is_forte_set": bool(pcs and pcs == pf and pf in PRIME_TO_FORTE),
-                "interval_vector": iv,
-                "is_t_symmetric": is_transpositionally_symmetric(pcs) if pcs else False,
-                # New fields requested
-                "z_correspondent_prime_form": z_pf,
-                "z_correspondent_forte_name": (
-                    PRIME_TO_FORTE.get(z_pf) if z_pf else None
-                ),
-                "n_T": distinct_transpositions(pf if pf else pcs),
-                "n_I": distinct_inversions(pf if pf else pcs),
-                "kh_size": kh_complex_size(n),
-                "hexachord_combinatorial": combinatorial_property_hexachord(
-                    pf if pf else pcs
-                ),
-                "max_T_invariance": inv["max_T_invariance"],
-                "max_T_invariance_n": inv["max_T_invariance_n"],
-                "max_I_invariance": inv["max_I_invariance"],
-                "max_I_invariance_n": inv["max_I_invariance_n"],
-                "best_normal_order": best_normal_order(pcs),
-            }
+            (
+                {
+                    "id_": n,
+                    "pcset": pcs,
+                    "cardinality": card,
+                    "contains_zero": 0 in pcs,
+                    "complement_id": comp,
+                    "t_prime_form": tpf,
+                    "prime_form": pf,
+                    "forte_name": fn,
+                    "is_forte_set": bool(pcs and pcs == pf and pf in PRIME_TO_FORTE),
+                    "interval_vector": iv,
+                    "is_t_symmetric": (
+                        is_transpositionally_symmetric(pcs) if pcs else False
+                    ),
+                    # New fields requested
+                    "z_correspondent_prime_form": z_pf,
+                    "z_correspondent_forte_name": (
+                        PRIME_TO_FORTE.get(z_pf) if z_pf else None
+                    ),
+                    "n_T": distinct_transpositions(pf if pf else pcs),
+                    "n_I": distinct_inversions(pf if pf else pcs),
+                    "kh_size": kh_complex_size(n),
+                    "hexachord_combinatorial": combinatorial_property_hexachord(
+                        pf if pf else pcs
+                    ),
+                    "max_T_invariance": inv["max_T_invariance"],
+                    "max_T_invariance_n": inv["max_T_invariance_n"],
+                    "max_I_invariance": inv["max_I_invariance"],
+                    "max_I_invariance_n": inv["max_I_invariance_n"],
+                    "best_normal_order": best_normal_order(pcs),
+                }
+                | _pcset_chord_scale_metadata(pcs)
+            )
         )
 
     return pd.DataFrame(rows)
@@ -922,6 +1236,36 @@ def build_ti_equivalence_links_df(nodes_df: "Any") -> "Any":
         for i, a in enumerate(ids):
             for b in ids[i + 1 :]:
                 links.append({"source": a, "target": b})
+    return pd.DataFrame(links) if links else pd.DataFrame(columns=["source", "target"])
+
+
+def build_t_equivalence_links_df(nodes_df: "Any") -> "Any":
+    """Links between all nodes in the same transposition (T) class.
+
+    This is the relationship you described as “rotation equivalence in $\mathbb{Z}_{12}$”.
+
+    Notes
+    -----
+    - This differs from :func:`build_ti_equivalence_links_df`, which uses T/I.
+      Here we do *not* identify inversions.
+    - By default, uses the `t_prime_form` column computed by nodes builders.
+    """
+    import pandas as pd
+
+    links: List[Dict[str, int]] = []
+    df = nodes_df[nodes_df["cardinality"] > 0]
+    if "t_prime_form" not in df.columns:
+        df = df.assign(t_prime_form=df["pcset"].map(transposition_prime_form))
+
+    groups = df.groupby("t_prime_form").groups
+    for _, idxs in groups.items():
+        if len(idxs) < 2:
+            continue
+        ids = df.loc[idxs, "id_"].tolist()
+        for i, a in enumerate(ids):
+            for b in ids[i + 1 :]:
+                links.append({"source": a, "target": b})
+
     return pd.DataFrame(links) if links else pd.DataFrame(columns=["source", "target"])
 
 
@@ -1517,11 +1861,18 @@ DEFAULT_WARNING_THRESHOLD = 10000  # warn if processing more than this many comb
 
 
 def transitive_reduction_links(
-    adjacency: Sequence[Sequence[int]],
+    graph: Any,
     *,
     require_dag: bool = True,
-) -> List[List[int]]:
-    r"""Compute a transitive reduction of a directed graph given as adjacency lists.
+    source_col: str = "source",
+    target_col: str = "target",
+    nodes: Optional[Sequence[Hashable]] = None,
+) -> Any:
+    r"""Compute a transitive reduction of a directed graph.
+
+    Input can be either:
+    - adjacency lists (``Sequence[Sequence[int]]``) indexed by node index
+    - an edge-list DataFrame (with ``source_col``/``target_col`` columns)
 
     This removes an edge $u \to v$ if there exists an alternate path from $u$ to
     $v$ of length $\ge 2$.
@@ -1532,16 +1883,45 @@ def transitive_reduction_links(
           this function refuses cyclic graphs.
 
     Args:
-        adjacency: adjacency lists indexed by node index.
+        graph: adjacency lists OR a pandas edge list.
         require_dag: if True, raise ValueError when cycles are detected.
+        source_col: when ``graph`` is a DataFrame, the source column name.
+        target_col: when ``graph`` is a DataFrame, the target column name.
+        nodes: optional explicit node list (DataFrame mode only).
 
     Returns:
-        A new adjacency list with transitive edges removed.
+        Same “shape” as input:
+        - adjacency list in, adjacency list out
+        - DataFrame in, DataFrame out
 
     >>> adj = [[1, 2], [2], []]  # 0->1->2 and 0->2 (transitive)
     >>> transitive_reduction_links(adj)
     [[1], [2], []]
     """
+
+    try:
+        import pandas as pd
+
+        if isinstance(graph, pd.DataFrame):
+            return transitive_reduction_links_df(
+                graph,
+                source_col=source_col,
+                target_col=target_col,
+                require_dag=require_dag,
+                nodes=nodes,
+            )
+    except Exception:
+        pass
+
+    return _transitive_reduction_adjacency(graph, require_dag=require_dag)
+
+
+def _transitive_reduction_adjacency(
+    adjacency: Sequence[Sequence[int]],
+    *,
+    require_dag: bool = True,
+) -> List[List[int]]:
+    """Adjacency-list implementation of transitive reduction."""
 
     adj = [list(dict.fromkeys(neigh)) for neigh in adjacency]
     n = len(adj)
@@ -1580,6 +1960,247 @@ def transitive_reduction_links(
         reduced.append(kept)
 
     return reduced
+
+
+def transitive_closure_links(
+    graph: Any,
+    *,
+    require_dag: bool = True,
+    include_self: bool = False,
+    source_col: str = "source",
+    target_col: str = "target",
+    nodes: Optional[Sequence[Hashable]] = None,
+) -> Any:
+    r"""Compute the transitive closure (a.k.a. transitive completion) of a digraph.
+
+    Input can be either:
+    - adjacency lists (``Sequence[Sequence[int]]``) indexed by node index
+    - an edge-list DataFrame (with ``source_col``/``target_col`` columns)
+
+    This adds an edge $u \to v$ whenever there exists a directed path from $u$ to
+    $v$ of length $\ge 1$.
+
+    Notes:
+        - For DAGs, this uses an efficient dynamic-programming approach.
+        - For graphs with cycles, closure is still well-defined (reachability),
+          but if ``require_dag=True`` we raise to avoid surprises.
+
+    Args:
+        graph: adjacency lists OR a pandas edge list.
+        require_dag: if True, raise ValueError when cycles are detected.
+        include_self: if True, include self-reachability (u -> u).
+        source_col: when ``graph`` is a DataFrame, the source column name.
+        target_col: when ``graph`` is a DataFrame, the target column name.
+        nodes: optional explicit node list (DataFrame mode only).
+
+    Returns:
+        Same “shape” as input:
+        - adjacency list in, adjacency list out
+        - DataFrame in, DataFrame out
+
+    >>> adj = [[1], [2], []]  # 0->1->2
+    >>> transitive_closure_links(adj)
+    [[1, 2], [2], []]
+    """
+
+    try:
+        import pandas as pd
+
+        if isinstance(graph, pd.DataFrame):
+            return transitive_closure_links_df(
+                graph,
+                source_col=source_col,
+                target_col=target_col,
+                require_dag=require_dag,
+                include_self=include_self,
+                nodes=nodes,
+            )
+    except Exception:
+        pass
+
+    return _transitive_closure_adjacency(
+        graph, require_dag=require_dag, include_self=include_self
+    )
+
+
+def _transitive_closure_adjacency(
+    adjacency: Sequence[Sequence[int]],
+    *,
+    require_dag: bool = True,
+    include_self: bool = False,
+) -> List[List[int]]:
+    """Adjacency-list implementation of transitive closure."""
+
+    adj = [list(dict.fromkeys(neigh)) for neigh in adjacency]
+    n = len(adj)
+
+    topo = _topological_order(adj)
+    if topo is None:
+        if require_dag:
+            raise ValueError(
+                "Graph has cycles; transitive closure is well-defined, but "
+                "require_dag=True. Set require_dag=False to proceed."
+            )
+        closure = _transitive_closure_general(adj)
+    else:
+        reachable: List[Set[int]] = [set() for _ in range(n)]
+        for u in reversed(topo):
+            r: Set[int] = set()
+            for v in adj[u]:
+                r.add(v)
+                r |= reachable[v]
+            reachable[u] = r
+        closure = [sorted(rs) for rs in reachable]
+
+    if include_self:
+        for u in range(n):
+            if u not in closure[u]:
+                closure[u] = [u] + closure[u]
+    return closure
+
+
+def _transitive_closure_general(adjacency: Sequence[Sequence[int]]) -> List[List[int]]:
+    """Transitive closure for general directed graphs (including cycles)."""
+
+    adj = [list(dict.fromkeys(neigh)) for neigh in adjacency]
+    n = len(adj)
+    closure: List[List[int]] = []
+    for u in range(n):
+        seen = {u}
+        stack = list(adj[u])
+        while stack:
+            v = stack.pop()
+            if v in seen:
+                continue
+            seen.add(v)
+            stack.extend(adj[v])
+
+        seen.remove(u)
+        closure.append(sorted(seen))
+    return closure
+
+
+def transitive_reduction_links_df(
+    links_df: "Any",
+    *,
+    source_col: str = "source",
+    target_col: str = "target",
+    require_dag: bool = True,
+    nodes: Optional[Sequence[Hashable]] = None,
+) -> "Any":
+    """Transitive reduction for an edge-list DataFrame.
+
+    The returned DataFrame contains only ``source_col`` and ``target_col``.
+
+    Args:
+        links_df: DataFrame with at least source/target columns.
+        source_col: name of source column.
+        target_col: name of target column.
+        require_dag: if True, refuse cyclic graphs.
+        nodes: Optional explicit node list; if None, inferred from edges.
+
+    Returns:
+        A pandas DataFrame with transitively reduced edges.
+    """
+
+    import pandas as pd
+
+    adjacency, idx_to_node = _links_df_to_adjacency(
+        links_df,
+        source_col=source_col,
+        target_col=target_col,
+        nodes=nodes,
+    )
+    reduced = _transitive_reduction_adjacency(adjacency, require_dag=require_dag)
+    return _adjacency_to_links_df(reduced, idx_to_node, source_col, target_col)
+
+
+def transitive_closure_links_df(
+    links_df: "Any",
+    *,
+    source_col: str = "source",
+    target_col: str = "target",
+    require_dag: bool = True,
+    include_self: bool = False,
+    nodes: Optional[Sequence[Hashable]] = None,
+) -> "Any":
+    """Transitive closure (completion) for an edge-list DataFrame.
+
+    The returned DataFrame contains only ``source_col`` and ``target_col``.
+
+    Args:
+        links_df: DataFrame with at least source/target columns.
+        source_col: name of source column.
+        target_col: name of target column.
+        require_dag: if True, refuse cyclic graphs.
+        include_self: if True, include self edges (u -> u).
+        nodes: Optional explicit node list; if None, inferred from edges.
+
+    Returns:
+        A pandas DataFrame containing all reachability edges.
+    """
+
+    import pandas as pd
+
+    adjacency, idx_to_node = _links_df_to_adjacency(
+        links_df,
+        source_col=source_col,
+        target_col=target_col,
+        nodes=nodes,
+    )
+    closure = _transitive_closure_adjacency(
+        adjacency, require_dag=require_dag, include_self=include_self
+    )
+    return _adjacency_to_links_df(closure, idx_to_node, source_col, target_col)
+
+
+def _links_df_to_adjacency(
+    links_df: "Any",
+    *,
+    source_col: str,
+    target_col: str,
+    nodes: Optional[Sequence[Hashable]] = None,
+) -> Tuple[List[List[int]], List[Hashable]]:
+    """Convert a (source,target) edge list to adjacency (index-based).
+
+    Returns:
+        (adjacency, idx_to_node)
+    """
+
+    if nodes is None:
+        src = links_df[source_col].tolist()
+        tgt = links_df[target_col].tolist()
+        nodes = list(dict.fromkeys(src + tgt))
+    else:
+        nodes = list(nodes)
+
+    node_to_idx = {n: i for i, n in enumerate(nodes)}
+    adjacency: List[List[int]] = [[] for _ in range(len(nodes))]
+    for s, t in zip(links_df[source_col], links_df[target_col]):
+        si = node_to_idx[s]
+        ti = node_to_idx[t]
+        adjacency[si].append(ti)
+
+    adjacency = [list(dict.fromkeys(neigh)) for neigh in adjacency]
+    return adjacency, nodes
+
+
+def _adjacency_to_links_df(
+    adjacency: Sequence[Sequence[int]],
+    idx_to_node: Sequence[Hashable],
+    source_col: str,
+    target_col: str,
+) -> "Any":
+    """Convert index-based adjacency to a (source,target) edge list DataFrame."""
+
+    import pandas as pd
+
+    edges: List[Dict[str, Hashable]] = []
+    for u, outs in enumerate(adjacency):
+        src = idx_to_node[u]
+        for v in outs:
+            edges.append({source_col: src, target_col: idx_to_node[v]})
+    return pd.DataFrame(edges, columns=[source_col, target_col])
 
 
 def _topological_order(adjacency: Sequence[Sequence[int]]) -> Optional[List[int]]:

@@ -23,10 +23,13 @@ from atonal.base import (
     prime_form,
     pc_set_convert,
     pcset_node_row,
+    transposition_prime_form,
+    build_t_equivalence_links_df,
     _generate_ids,
     _chord_features,
     _compute_interval_vector,
     transitive_reduction_links,
+    transitive_closure_links,
 )
 
 
@@ -253,6 +256,32 @@ def test_transitive_reduction_links_dag():
     assert reduced == [[1], [2], []]
 
 
+def test_transitive_closure_links_dag():
+    """Transitive closure adds implied reachability edges in a DAG."""
+    adj = [[1], [2], []]
+    closure = transitive_closure_links(adj)
+    assert closure == [[1, 2], [2], []]
+
+
+def test_transitive_reduction_links_df_and_closure_df_roundtrip():
+    """Core functions accept DataFrame edge lists too."""
+    pd = pytest.importorskip("pandas")
+
+    links = pd.DataFrame({"source": [0, 0, 1], "target": [1, 2, 2]})
+    reduced = transitive_reduction_links(links)
+    assert set(map(tuple, reduced[["source", "target"]].values.tolist())) == {
+        (0, 1),
+        (1, 2),
+    }
+
+    closure = transitive_closure_links(reduced)
+    assert set(map(tuple, closure[["source", "target"]].values.tolist())) == {
+        (0, 1),
+        (1, 2),
+        (0, 2),
+    }
+
+
 def test_compute_links_subset_reduce_transitive():
     """compute_links can remove transitive edges for subset graphs."""
     rows = [
@@ -295,6 +324,59 @@ def test_pcset_node_row_single_row_matches_expected_fields():
     assert row["pcset"] == major_scale_pcset
     assert row["cardinality"] == 7
     assert row["forte_name"] == "7-35"
+
+
+def test_transposition_prime_form_distinguishes_t_from_ti():
+    """Diatonic modes are T-equivalent; major vs minor triad are not."""
+    major_scale = (0, 2, 4, 5, 7, 9, 11)
+    dorian = (0, 2, 3, 5, 7, 9, 10)
+
+    major_triad = (0, 4, 7)
+    minor_triad = (0, 3, 7)
+
+    assert transposition_prime_form(major_scale) == transposition_prime_form(dorian)
+    assert transposition_prime_form(major_triad) != transposition_prime_form(
+        minor_triad
+    )
+
+
+def test_build_t_equivalence_links_df_small_subset():
+    """T-equivalence links connect sets in the same transposition class only."""
+    pd = pytest.importorskip("pandas")
+
+    major_triad = (0, 4, 7)
+    g_major_triad = (7, 11, 2)  # transposition of major_triad
+    minor_triad = (0, 3, 7)
+
+    nodes = pd.DataFrame(
+        [
+            {
+                "id_": 1,
+                "pcset": major_triad,
+                "cardinality": len(major_triad),
+                "t_prime_form": transposition_prime_form(major_triad),
+            },
+            {
+                "id_": 2,
+                "pcset": g_major_triad,
+                "cardinality": len(g_major_triad),
+                "t_prime_form": transposition_prime_form(g_major_triad),
+            },
+            {
+                "id_": 3,
+                "pcset": minor_triad,
+                "cardinality": len(minor_triad),
+                "t_prime_form": transposition_prime_form(minor_triad),
+            },
+        ]
+    )
+
+    links = build_t_equivalence_links_df(nodes)
+    pairs = {tuple(sorted((r.source, r.target))) for r in links.itertuples(index=False)}
+
+    assert (1, 2) in pairs
+    assert (1, 3) not in pairs
+    assert (2, 3) not in pairs
 
 
 def test_forte_name_aligns_with_pctheory_for_major_scale():

@@ -42,7 +42,7 @@ represent:
 These tables are generated in `misc/making_pitch_class_sets_data.ipynb` using functions from
 `atonal/base.py`.
 
-### 2.1 Nodes table: `pitch_class_sets/twelve_tone_sets.parquet`
+### 2.1 Nodes table: `pitch_class_sets/pitch_class_sets.parquet`
 
 This file contains 4096 rows, one for each pitch‑class subset.
 
@@ -51,7 +51,7 @@ You can load it with pandas:
 ```python
 import pandas as pd
 
-nodes = pd.read_parquet('misc/tables/pitch_class_sets/twelve_tone_sets.parquet')
+nodes = pd.read_parquet('misc/tables/pitch_class_sets/pitch_class_sets.parquet')
 ```
 
 Field guide:
@@ -157,7 +157,7 @@ Load example:
 ```python
 import pandas as pd
 
-nodes = pd.read_parquet('misc/tables/pitch_class_sets/twelve_tone_sets.parquet')
+nodes = pd.read_parquet('misc/tables/pitch_class_sets/pitch_class_sets.parquet')
 links = pd.read_parquet('misc/tables/pitch_class_sets/links/immediate_subset_links.parquet')
 
 edges = links.merge(nodes.add_prefix('src_'), left_on='source', right_on='src_id_') \
