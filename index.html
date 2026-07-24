@@ -6,25 +6,25 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Welcome to atonal’s documentation! &mdash; atonal 0.0.6 documentation</title>
+  <title>Welcome to atonal’s documentation! &mdash; atonal 0.0.7 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=1fd71caa"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/documentation_options.js?v=bbaf98b3"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/toggleprompt.js?v=d7ede5d2"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="_static/copybutton.js?v=f281be69"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="atonal.base" href="module_docs/atonal/base.html" /> 
+    <link rel="next" title="atonal" href="module_docs/atonal.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -48,8 +48,9 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="module_docs/atonal.html">atonal</a></li>
 <li class="toctree-l1"><a class="reference internal" href="module_docs/atonal/base.html">atonal.base</a></li>
-<li class="toctree-l1"><a class="reference internal" href="module_docs/atonal/tests/test_chordspace.html">atonal.tests.test_chordspace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="module_docs/atonal/tests/test_base.html">atonal.tests.test_base</a></li>
 </ul>
 
         </div>
@@ -81,6 +82,7 @@
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="module_docs/atonal.html">atonal</a></li>
 <li class="toctree-l1"><a class="reference internal" href="module_docs/atonal/base.html">atonal.base</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#conventions">Conventions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#differences-from-pctheory">Differences from pctheory</a></li>
@@ -93,6 +95,7 @@
 <li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.build_k_kh_links_df"><code class="docutils literal notranslate"><span class="pre">build_k_kh_links_df()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.build_pcset_nodes_df"><code class="docutils literal notranslate"><span class="pre">build_pcset_nodes_df()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.build_rp_similarity_links_df"><code class="docutils literal notranslate"><span class="pre">build_rp_similarity_links_df()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.build_t_equivalence_links_df"><code class="docutils literal notranslate"><span class="pre">build_t_equivalence_links_df()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.build_ti_equivalence_links_df"><code class="docutils literal notranslate"><span class="pre">build_ti_equivalence_links_df()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.build_z_relation_links_df"><code class="docutils literal notranslate"><span class="pre">build_z_relation_links_df()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.chord_table"><code class="docutils literal notranslate"><span class="pre">chord_table()</span></code></a></li>
@@ -122,14 +125,18 @@
 <li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.pcset_to_int"><code class="docutils literal notranslate"><span class="pre">pcset_to_int()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.prime_form"><code class="docutils literal notranslate"><span class="pre">prime_form()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.shared_pcs"><code class="docutils literal notranslate"><span class="pre">shared_pcs()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.transitive_closure_links"><code class="docutils literal notranslate"><span class="pre">transitive_closure_links()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.transitive_closure_links_df"><code class="docutils literal notranslate"><span class="pre">transitive_closure_links_df()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.transitive_reduction_links"><code class="docutils literal notranslate"><span class="pre">transitive_reduction_links()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.transitive_reduction_links_df"><code class="docutils literal notranslate"><span class="pre">transitive_reduction_links_df()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.transpose"><code class="docutils literal notranslate"><span class="pre">transpose()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.transposition_prime_form"><code class="docutils literal notranslate"><span class="pre">transposition_prime_form()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.validate_prime_forms"><code class="docutils literal notranslate"><span class="pre">validate_prime_forms()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.voice_leading_distance"><code class="docutils literal notranslate"><span class="pre">voice_leading_distance()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.z_correspondent_prime_form"><code class="docutils literal notranslate"><span class="pre">z_correspondent_prime_form()</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="module_docs/atonal/tests/test_chordspace.html">atonal.tests.test_chordspace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="module_docs/atonal/tests/test_base.html">atonal.tests.test_base</a></li>
 </ul>
 </div>
 </section>
@@ -140,21 +147,21 @@
 <li><p><a class="reference internal" href="py-modindex.html"><span class="std std-ref">Module Index</span></a></p></li>
 <li><p><a class="reference internal" href="search.html"><span class="std std-ref">Search Page</span></a></p></li>
 </ul>
-<p>Release: 0.0.6</p>
-<p>Last change: Jan 10, 2026</p>
+<p>Release: 0.0.7</p>
+<p>Last change: Jul 24, 2026</p>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="module_docs/atonal/base.html" class="btn btn-neutral float-right" title="atonal.base" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="module_docs/atonal.html" class="btn btn-neutral float-right" title="atonal" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright NO COPYRIGHT.</p>
+    <p></p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

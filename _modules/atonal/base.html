@@ -5,18 +5,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>atonal.base &mdash; atonal 0.0.6 documentation</title>
+  <title>atonal.base &mdash; atonal 0.0.7 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=1fd71caa"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/documentation_options.js?v=bbaf98b3"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/toggleprompt.js?v=d7ede5d2"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../../_static/copybutton.js?v=f281be69"></script>
@@ -46,8 +46,9 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../module_docs/atonal.html">atonal</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../module_docs/atonal/base.html">atonal.base</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../module_docs/atonal/tests/test_chordspace.html">atonal.tests.test_chordspace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module_docs/atonal/tests/test_base.html">atonal.tests.test_base</a></li>
 </ul>
 
         </div>
@@ -323,6 +324,33 @@
     <span class="n">a</span> <span class="o">=</span> <span class="n">_transpose_to_zero</span><span class="p">(</span><span class="n">no</span><span class="p">)</span>
     <span class="n">b</span> <span class="o">=</span> <span class="n">_transpose_to_zero</span><span class="p">(</span><span class="n">inv_no</span><span class="p">)</span>
     <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="transposition_prime_form">
+<a class="viewcode-back" href="../../module_docs/atonal/base.html#atonal.base.transposition_prime_form">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">transposition_prime_form</span><span class="p">(</span><span class="n">pc_set</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Compute a canonical representative under transposition (T) only.</span>
+
+<span class="sd">    This corresponds to “rotation equivalence in $\mathbb{Z}_{12}$”: two pc-sets are</span>
+<span class="sd">    equivalent iff one is a transposition of the other.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    - This is *finer* than Forte&#39;s T/I prime form (no inversion folding).</span>
+
+<span class="sd">    &gt;&gt;&gt; # a major scale and one of its transpositions share a T-prime-form</span>
+<span class="sd">    &gt;&gt;&gt; transposition_prime_form((0, 2, 4, 5, 7, 9, 11)) == transposition_prime_form((0, 2, 3, 5, 7, 9, 10))</span>
+<span class="sd">    True</span>
+<span class="sd">    &gt;&gt;&gt; # the harmonic minor is a genuinely different set (not a transposition of major)</span>
+<span class="sd">    &gt;&gt;&gt; transposition_prime_form((0, 2, 4, 5, 7, 9, 11)) == transposition_prime_form((0, 2, 3, 5, 7, 8, 11))</span>
+<span class="sd">    False</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">pcs</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">pc_set</span><span class="p">)))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">pcs</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">()</span>
+    <span class="n">no</span> <span class="o">=</span> <span class="n">best_normal_order</span><span class="p">(</span><span class="n">pcs</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_transpose_to_zero</span><span class="p">(</span><span class="n">no</span><span class="p">)</span></div>
 
 
 
@@ -790,10 +818,24 @@
 
 <span class="sd">    Supported reps: &#39;int&#39;, &#39;tuple&#39;, &#39;frozenset&#39;, &#39;set&#39;, &#39;forte&#39;, &#39;prime&#39;.</span>
 
+<span class="sd">    A universal function to translate between different representations of pc-sets:</span>
+<span class="sd">    - **`int`**: Bitmap integer (0 to 4095), where bit `i` is set if pitch class `i` is in the set</span>
+<span class="sd">    - **`tuple`**: Sorted tuple of pitch classes, e.g., `(0, 4, 7)`</span>
+<span class="sd">    - **`frozenset`** / **`set`**: Unordered collection</span>
+<span class="sd">    - **`forte`**: Forte name string, e.g., `&quot;4-19&quot;` (only valid for certain sets)</span>
+<span class="sd">    - **`prime`**: Prime form tuple (canonical representative of equivalence class)</span>
+
 <span class="sd">    &gt;&gt;&gt; pc_set_convert(145, &#39;tuple&#39;)</span>
 <span class="sd">    (0, 4, 7)</span>
+<span class="sd">    &gt;&gt;&gt; pc_set_convert((0,4,7), &#39;int&#39;)</span>
+<span class="sd">    145</span>
 <span class="sd">    &gt;&gt;&gt; pc_set_convert((0, 4, 7), &#39;prime&#39;)</span>
 <span class="sd">    (0, 3, 7)</span>
+<span class="sd">    &gt;&gt;&gt; pc_set_convert((0,4,7), &#39;forte&#39;)</span>
+<span class="sd">    &#39;3-11&#39;</span>
+<span class="sd">    &gt;&gt;&gt; pc_set_convert(&#39;3-11&#39;, &#39;prime&#39;)</span>
+<span class="sd">    (0, 3, 7)</span>
+
 <span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_error</span><span class="p">(</span><span class="n">msg</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
@@ -908,6 +950,272 @@
 <span class="c1"># --- Dataset builders (nodes + links) ---------------------------------------</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_pretty_music_label</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">/</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Make a human-readable label from a snake_case identifier.</span>
+
+<span class="sd">    &gt;&gt;&gt; _pretty_music_label(&#39;harmonic_minor&#39;)</span>
+<span class="sd">    &#39;harmonic minor&#39;</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">return</span> <span class="n">name</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;_&quot;</span><span class="p">,</span> <span class="s2">&quot; &quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_sort_by_preference</span><span class="p">(</span>
+    <span class="n">names</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">preferred</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Sort `names` by a preferred ordering, then lexicographically.</span>
+
+<span class="sd">    &gt;&gt;&gt; _sort_by_preference([&#39;b&#39;, &#39;a&#39;, &#39;c&#39;], preferred=[&#39;c&#39;, &#39;a&#39;])</span>
+<span class="sd">    [&#39;c&#39;, &#39;a&#39;, &#39;b&#39;]</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">rank</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">preferred</span><span class="p">)}</span>
+    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">names</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="p">(</span><span class="n">rank</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="mi">10_000</span><span class="p">),</span> <span class="n">n</span><span class="p">))</span>
+
+
+<span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_pcset_name_tables</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="p">(</span>
+    <span class="nb">tuple</span><span class="p">[</span>
+        <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]],</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span>
+    <span class="p">]</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build lookup tables mapping normalized pcsets to (scale|chord) names.</span>
+
+<span class="sd">    The tables are derived from `tonal.notes.scale_quality` and</span>
+<span class="sd">    `tonal.notes.chord_quality`, but are cached so building nodes_df stays fast.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="c1"># Local import keeps atonal.base import-time lightweight.</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">tonal.notes</span><span class="w"> </span><span class="kn">import</span> <span class="n">scale_quality</span><span class="p">,</span> <span class="n">chord_quality</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_mod12_tuple</span><span class="p">(</span><span class="n">ints</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">({(</span><span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">%</span> <span class="mi">12</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">ints</span><span class="p">}))</span>
+
+    <span class="n">scale_by_pcset</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">pattern</span> <span class="ow">in</span> <span class="n">scale_quality</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">pcs</span> <span class="o">=</span> <span class="n">_mod12_tuple</span><span class="p">(</span><span class="n">pattern</span><span class="p">)</span>
+        <span class="k">if</span> <span class="mi">0</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">pcs</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">scale_by_pcset</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">pcs</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+
+    <span class="n">chord_by_pcset</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">pattern</span> <span class="ow">in</span> <span class="n">chord_quality</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">pcs</span> <span class="o">=</span> <span class="n">_mod12_tuple</span><span class="p">(</span><span class="n">pattern</span><span class="p">)</span>
+        <span class="k">if</span> <span class="mi">0</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">pcs</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">chord_by_pcset</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">pcs</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">v</span><span class="p">))</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">scale_by_pcset</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span>
+        <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">v</span><span class="p">))</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">chord_by_pcset</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_pcset_chord_scale_metadata</span><span class="p">(</span><span class="n">pcs</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="o">/</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute chord/scale naming metadata for a pitch-class set.</span>
+
+<span class="sd">    The result is designed to be appended to one nodes_df row.</span>
+
+<span class="sd">    &gt;&gt;&gt; _pcset_chord_scale_metadata((0, 4, 7))[&#39;chord_quality&#39;]</span>
+<span class="sd">    &#39;maj&#39;</span>
+<span class="sd">    &gt;&gt;&gt; _pcset_chord_scale_metadata((0, 2, 4, 5, 7, 9, 11))[&#39;scale_quality&#39;]</span>
+<span class="sd">    &#39;major&#39;</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">pcs</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">&quot;chord_quality&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">&quot;chord_quality_alts&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">&quot;chord_quality_label&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">&quot;chord_quality_label_alts&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">&quot;chord_root_pcs&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">&quot;scale_quality&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">&quot;scale_quality_alts&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">&quot;scale_quality_label&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">&quot;scale_quality_label_alts&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">&quot;scale_root_pcs&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">&quot;chord_or_scale&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="p">}</span>
+
+    <span class="n">scale_table</span><span class="p">,</span> <span class="n">chord_table</span> <span class="o">=</span> <span class="n">_pcset_name_tables</span><span class="p">()</span>
+
+    <span class="n">chord_preferred</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;maj13&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;13&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;maj11&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;11&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;maj9&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;9&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;maj7&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;7M&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;minmaj7&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;min7&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;m7&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;hdim7&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;m7b5&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;dim7&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;7&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;6&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;min6&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;m6&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;aug7&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;aug&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;dim&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;min&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;m&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;maj&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;M&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;sus2&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;sus&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;add9&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;add2&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">scale_preferred</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;major&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;natural_minor&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;harmonic_minor&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;harmonic_major&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;melodic_minor_ascending&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;melodic_minor_descending&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;major_pentatonic&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;minor_pentatonic&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;blues&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;whole_tone&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;hexatonic_major_minor&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;diminished&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;diminished_half_whole&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;altered&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;lydian_dominant&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;bebop_dominant&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;bebop_major&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;bebop_minor&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;bebop_melodic_minor&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ionian&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;dorian&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;phrygian&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;lydian&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;mixolydian&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;aeolian&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;locrian&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">chord_roots</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">scale_roots</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="k">for</span> <span class="n">root</span> <span class="ow">in</span> <span class="n">pcs</span><span class="p">:</span>
+        <span class="n">normalized</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(((</span><span class="n">p</span> <span class="o">-</span> <span class="n">root</span><span class="p">)</span> <span class="o">%</span> <span class="mi">12</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">pcs</span><span class="p">))</span>
+        <span class="n">chord_names</span> <span class="o">=</span> <span class="n">chord_table</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">normalized</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">chord_names</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">chord_names</span><span class="p">:</span>
+                <span class="n">chord_roots</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">root</span><span class="p">)</span>
+        <span class="n">scale_names</span> <span class="o">=</span> <span class="n">scale_table</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">normalized</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">scale_names</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">scale_names</span><span class="p">:</span>
+                <span class="n">scale_roots</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">root</span><span class="p">)</span>
+
+    <span class="n">chord_names_sorted</span> <span class="o">=</span> <span class="n">_sort_by_preference</span><span class="p">(</span>
+        <span class="n">chord_roots</span><span class="o">.</span><span class="n">keys</span><span class="p">(),</span> <span class="n">preferred</span><span class="o">=</span><span class="n">chord_preferred</span>
+    <span class="p">)</span>
+    <span class="n">scale_names_sorted</span> <span class="o">=</span> <span class="n">_sort_by_preference</span><span class="p">(</span>
+        <span class="n">scale_roots</span><span class="o">.</span><span class="n">keys</span><span class="p">(),</span> <span class="n">preferred</span><span class="o">=</span><span class="n">scale_preferred</span>
+    <span class="p">)</span>
+
+    <span class="n">chord_quality</span> <span class="o">=</span> <span class="n">chord_names_sorted</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">chord_names_sorted</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="n">chord_quality_alts</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="nb">tuple</span><span class="p">(</span><span class="n">chord_names_sorted</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">chord_names_sorted</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="p">)</span>
+    <span class="n">chord_root_pcs</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">chord_roots</span><span class="p">[</span><span class="n">chord_quality</span><span class="p">]))</span> <span class="k">if</span> <span class="n">chord_quality</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="p">)</span>
+
+    <span class="n">scale_quality</span> <span class="o">=</span> <span class="n">scale_names_sorted</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">scale_names_sorted</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="n">scale_quality_alts</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="nb">tuple</span><span class="p">(</span><span class="n">scale_names_sorted</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">scale_names_sorted</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="p">)</span>
+    <span class="n">scale_root_pcs</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">scale_roots</span><span class="p">[</span><span class="n">scale_quality</span><span class="p">]))</span> <span class="k">if</span> <span class="n">scale_quality</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="p">)</span>
+
+    <span class="n">chord_label_map</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;&quot;</span><span class="p">:</span> <span class="s2">&quot;major triad&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;maj&quot;</span><span class="p">:</span> <span class="s2">&quot;major triad&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;M&quot;</span><span class="p">:</span> <span class="s2">&quot;major triad&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;min&quot;</span><span class="p">:</span> <span class="s2">&quot;minor triad&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;m&quot;</span><span class="p">:</span> <span class="s2">&quot;minor triad&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;dim&quot;</span><span class="p">:</span> <span class="s2">&quot;diminished triad&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;aug&quot;</span><span class="p">:</span> <span class="s2">&quot;augmented triad&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;7&quot;</span><span class="p">:</span> <span class="s2">&quot;dominant seventh&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;7M&quot;</span><span class="p">:</span> <span class="s2">&quot;major seventh&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;maj7&quot;</span><span class="p">:</span> <span class="s2">&quot;major seventh&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;min7&quot;</span><span class="p">:</span> <span class="s2">&quot;minor seventh&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;m7&quot;</span><span class="p">:</span> <span class="s2">&quot;minor seventh&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;minmaj7&quot;</span><span class="p">:</span> <span class="s2">&quot;minor-major seventh&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;dim7&quot;</span><span class="p">:</span> <span class="s2">&quot;diminished seventh&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;hdim7&quot;</span><span class="p">:</span> <span class="s2">&quot;half-diminished seventh&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;m7b5&quot;</span><span class="p">:</span> <span class="s2">&quot;half-diminished seventh&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;6&quot;</span><span class="p">:</span> <span class="s2">&quot;major sixth&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;min6&quot;</span><span class="p">:</span> <span class="s2">&quot;minor sixth&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;m6&quot;</span><span class="p">:</span> <span class="s2">&quot;minor sixth&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;9&quot;</span><span class="p">:</span> <span class="s2">&quot;dominant ninth&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;maj9&quot;</span><span class="p">:</span> <span class="s2">&quot;major ninth&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;min9&quot;</span><span class="p">:</span> <span class="s2">&quot;minor ninth&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;11&quot;</span><span class="p">:</span> <span class="s2">&quot;dominant eleventh&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;maj11&quot;</span><span class="p">:</span> <span class="s2">&quot;major eleventh&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;min11&quot;</span><span class="p">:</span> <span class="s2">&quot;minor eleventh&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;13&quot;</span><span class="p">:</span> <span class="s2">&quot;dominant thirteenth&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;maj13&quot;</span><span class="p">:</span> <span class="s2">&quot;major thirteenth&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;min13&quot;</span><span class="p">:</span> <span class="s2">&quot;minor thirteenth&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;sus&quot;</span><span class="p">:</span> <span class="s2">&quot;suspended fourth&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;sus2&quot;</span><span class="p">:</span> <span class="s2">&quot;suspended second&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;add9&quot;</span><span class="p">:</span> <span class="s2">&quot;add ninth&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;add2&quot;</span><span class="p">:</span> <span class="s2">&quot;add second&quot;</span><span class="p">,</span>
+    <span class="p">}</span>
+
+    <span class="n">chord_quality_label</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">chord_label_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">chord_quality</span><span class="p">)</span> <span class="k">if</span> <span class="n">chord_quality</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="p">)</span>
+    <span class="n">chord_quality_label_alts</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="nb">tuple</span><span class="p">(</span><span class="n">chord_label_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">chord_quality_alts</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">chord_quality_alts</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="k">else</span> <span class="kc">None</span>
+    <span class="p">)</span>
+
+    <span class="n">scale_quality_label</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">_pretty_music_label</span><span class="p">(</span><span class="n">scale_quality</span><span class="p">)</span> <span class="k">if</span> <span class="n">scale_quality</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="p">)</span>
+    <span class="n">scale_quality_label_alts</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="nb">tuple</span><span class="p">(</span><span class="n">_pretty_music_label</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">scale_quality_alts</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">scale_quality_alts</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="k">else</span> <span class="kc">None</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Choose a single label per user rule.</span>
+    <span class="n">chord_or_scale</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">chord_quality_label</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">scale_quality_label</span><span class="p">:</span>
+        <span class="n">chord_or_scale</span> <span class="o">=</span> <span class="n">chord_quality_label</span>
+    <span class="k">elif</span> <span class="n">scale_quality_label</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">chord_quality_label</span><span class="p">:</span>
+        <span class="n">chord_or_scale</span> <span class="o">=</span> <span class="n">scale_quality_label</span>
+    <span class="k">elif</span> <span class="n">chord_quality_label</span> <span class="ow">and</span> <span class="n">scale_quality_label</span><span class="p">:</span>
+        <span class="n">chord_or_scale</span> <span class="o">=</span> <span class="n">chord_quality_label</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">pcs</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">6</span> <span class="k">else</span> <span class="n">scale_quality_label</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">chord_or_scale</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">&quot;chord_quality&quot;</span><span class="p">:</span> <span class="n">chord_quality</span><span class="p">,</span>
+        <span class="s2">&quot;chord_quality_alts&quot;</span><span class="p">:</span> <span class="n">chord_quality_alts</span><span class="p">,</span>
+        <span class="s2">&quot;chord_quality_label&quot;</span><span class="p">:</span> <span class="n">chord_quality_label</span><span class="p">,</span>
+        <span class="s2">&quot;chord_quality_label_alts&quot;</span><span class="p">:</span> <span class="n">chord_quality_label_alts</span><span class="p">,</span>
+        <span class="s2">&quot;chord_root_pcs&quot;</span><span class="p">:</span> <span class="n">chord_root_pcs</span><span class="p">,</span>
+        <span class="s2">&quot;scale_quality&quot;</span><span class="p">:</span> <span class="n">scale_quality</span><span class="p">,</span>
+        <span class="s2">&quot;scale_quality_alts&quot;</span><span class="p">:</span> <span class="n">scale_quality_alts</span><span class="p">,</span>
+        <span class="s2">&quot;scale_quality_label&quot;</span><span class="p">:</span> <span class="n">scale_quality_label</span><span class="p">,</span>
+        <span class="s2">&quot;scale_quality_label_alts&quot;</span><span class="p">:</span> <span class="n">scale_quality_label_alts</span><span class="p">,</span>
+        <span class="s2">&quot;scale_root_pcs&quot;</span><span class="p">:</span> <span class="n">scale_root_pcs</span><span class="p">,</span>
+        <span class="s2">&quot;chord_or_scale&quot;</span><span class="p">:</span> <span class="n">chord_or_scale</span><span class="p">,</span>
+    <span class="p">}</span>
+
+
 <div class="viewcode-block" id="pcset_node_row">
 <a class="viewcode-back" href="../../module_docs/atonal/base.html#atonal.base.pcset_node_row">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">pcset_node_row</span><span class="p">(</span><span class="n">pc_set</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">/</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
@@ -942,18 +1250,20 @@
     <span class="n">card</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">pcs</span><span class="p">)</span>
     <span class="n">comp</span> <span class="o">=</span> <span class="mi">4095</span> <span class="o">^</span> <span class="n">n</span>
     <span class="n">pf</span> <span class="o">=</span> <span class="n">prime_form</span><span class="p">(</span><span class="n">pcs</span><span class="p">)</span> <span class="k">if</span> <span class="n">pcs</span> <span class="k">else</span> <span class="p">()</span>
+    <span class="n">tpf</span> <span class="o">=</span> <span class="n">transposition_prime_form</span><span class="p">(</span><span class="n">pcs</span><span class="p">)</span> <span class="k">if</span> <span class="n">pcs</span> <span class="k">else</span> <span class="p">()</span>
     <span class="n">iv</span> <span class="o">=</span> <span class="n">interval_vector</span><span class="p">(</span><span class="n">pcs</span><span class="p">)</span> <span class="k">if</span> <span class="n">pcs</span> <span class="k">else</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 
     <span class="n">fn</span> <span class="o">=</span> <span class="n">forte_name</span><span class="p">(</span><span class="n">pcs</span><span class="p">)</span>
     <span class="n">z_pf</span> <span class="o">=</span> <span class="n">z_correspondent_prime_form</span><span class="p">(</span><span class="n">pf</span><span class="p">)</span> <span class="k">if</span> <span class="n">pf</span> <span class="k">else</span> <span class="kc">None</span>
     <span class="n">inv</span> <span class="o">=</span> <span class="n">max_invariance_degrees</span><span class="p">(</span><span class="n">pcs</span><span class="p">)</span>
 
-    <span class="k">return</span> <span class="p">{</span>
+    <span class="n">row</span> <span class="o">=</span> <span class="p">{</span>
         <span class="s2">&quot;id_&quot;</span><span class="p">:</span> <span class="n">n</span><span class="p">,</span>
         <span class="s2">&quot;pcset&quot;</span><span class="p">:</span> <span class="n">pcs</span><span class="p">,</span>
         <span class="s2">&quot;cardinality&quot;</span><span class="p">:</span> <span class="n">card</span><span class="p">,</span>
         <span class="s2">&quot;contains_zero&quot;</span><span class="p">:</span> <span class="mi">0</span> <span class="ow">in</span> <span class="n">pcs</span><span class="p">,</span>
         <span class="s2">&quot;complement_id&quot;</span><span class="p">:</span> <span class="n">comp</span><span class="p">,</span>
+        <span class="s2">&quot;t_prime_form&quot;</span><span class="p">:</span> <span class="n">tpf</span><span class="p">,</span>
         <span class="s2">&quot;prime_form&quot;</span><span class="p">:</span> <span class="n">pf</span><span class="p">,</span>
         <span class="s2">&quot;forte_name&quot;</span><span class="p">:</span> <span class="n">fn</span><span class="p">,</span>
         <span class="s2">&quot;is_forte_set&quot;</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">pcs</span> <span class="ow">and</span> <span class="n">pcs</span> <span class="o">==</span> <span class="n">pf</span> <span class="ow">and</span> <span class="n">pf</span> <span class="ow">in</span> <span class="n">PRIME_TO_FORTE</span><span class="p">),</span>
@@ -970,7 +1280,10 @@
         <span class="s2">&quot;max_I_invariance&quot;</span><span class="p">:</span> <span class="n">inv</span><span class="p">[</span><span class="s2">&quot;max_I_invariance&quot;</span><span class="p">],</span>
         <span class="s2">&quot;max_I_invariance_n&quot;</span><span class="p">:</span> <span class="n">inv</span><span class="p">[</span><span class="s2">&quot;max_I_invariance_n&quot;</span><span class="p">],</span>
         <span class="s2">&quot;best_normal_order&quot;</span><span class="p">:</span> <span class="n">best_normal_order</span><span class="p">(</span><span class="n">pcs</span><span class="p">),</span>
-    <span class="p">}</span></div>
+    <span class="p">}</span>
+
+    <span class="n">row</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">_pcset_chord_scale_metadata</span><span class="p">(</span><span class="n">pcs</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">row</span></div>
 
 
 
@@ -989,6 +1302,7 @@
         <span class="n">card</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">pcs</span><span class="p">)</span>
         <span class="n">comp</span> <span class="o">=</span> <span class="mi">4095</span> <span class="o">^</span> <span class="n">n</span>
         <span class="n">pf</span> <span class="o">=</span> <span class="n">prime_form</span><span class="p">(</span><span class="n">pcs</span><span class="p">)</span> <span class="k">if</span> <span class="n">pcs</span> <span class="k">else</span> <span class="p">()</span>
+        <span class="n">tpf</span> <span class="o">=</span> <span class="n">transposition_prime_form</span><span class="p">(</span><span class="n">pcs</span><span class="p">)</span> <span class="k">if</span> <span class="n">pcs</span> <span class="k">else</span> <span class="p">()</span>
         <span class="n">iv</span> <span class="o">=</span> <span class="n">interval_vector</span><span class="p">(</span><span class="n">pcs</span><span class="p">)</span> <span class="k">if</span> <span class="n">pcs</span> <span class="k">else</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 
         <span class="n">fn</span> <span class="o">=</span> <span class="n">forte_name</span><span class="p">(</span><span class="n">pcs</span><span class="p">)</span>
@@ -997,34 +1311,40 @@
         <span class="n">inv</span> <span class="o">=</span> <span class="n">max_invariance_degrees</span><span class="p">(</span><span class="n">pcs</span><span class="p">)</span>
 
         <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-            <span class="p">{</span>
-                <span class="s2">&quot;id_&quot;</span><span class="p">:</span> <span class="n">n</span><span class="p">,</span>
-                <span class="s2">&quot;pcset&quot;</span><span class="p">:</span> <span class="n">pcs</span><span class="p">,</span>
-                <span class="s2">&quot;cardinality&quot;</span><span class="p">:</span> <span class="n">card</span><span class="p">,</span>
-                <span class="s2">&quot;contains_zero&quot;</span><span class="p">:</span> <span class="mi">0</span> <span class="ow">in</span> <span class="n">pcs</span><span class="p">,</span>
-                <span class="s2">&quot;complement_id&quot;</span><span class="p">:</span> <span class="n">comp</span><span class="p">,</span>
-                <span class="s2">&quot;prime_form&quot;</span><span class="p">:</span> <span class="n">pf</span><span class="p">,</span>
-                <span class="s2">&quot;forte_name&quot;</span><span class="p">:</span> <span class="n">fn</span><span class="p">,</span>
-                <span class="s2">&quot;is_forte_set&quot;</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">pcs</span> <span class="ow">and</span> <span class="n">pcs</span> <span class="o">==</span> <span class="n">pf</span> <span class="ow">and</span> <span class="n">pf</span> <span class="ow">in</span> <span class="n">PRIME_TO_FORTE</span><span class="p">),</span>
-                <span class="s2">&quot;interval_vector&quot;</span><span class="p">:</span> <span class="n">iv</span><span class="p">,</span>
-                <span class="s2">&quot;is_t_symmetric&quot;</span><span class="p">:</span> <span class="n">is_transpositionally_symmetric</span><span class="p">(</span><span class="n">pcs</span><span class="p">)</span> <span class="k">if</span> <span class="n">pcs</span> <span class="k">else</span> <span class="kc">False</span><span class="p">,</span>
-                <span class="c1"># New fields requested</span>
-                <span class="s2">&quot;z_correspondent_prime_form&quot;</span><span class="p">:</span> <span class="n">z_pf</span><span class="p">,</span>
-                <span class="s2">&quot;z_correspondent_forte_name&quot;</span><span class="p">:</span> <span class="p">(</span>
-                    <span class="n">PRIME_TO_FORTE</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">z_pf</span><span class="p">)</span> <span class="k">if</span> <span class="n">z_pf</span> <span class="k">else</span> <span class="kc">None</span>
-                <span class="p">),</span>
-                <span class="s2">&quot;n_T&quot;</span><span class="p">:</span> <span class="n">distinct_transpositions</span><span class="p">(</span><span class="n">pf</span> <span class="k">if</span> <span class="n">pf</span> <span class="k">else</span> <span class="n">pcs</span><span class="p">),</span>
-                <span class="s2">&quot;n_I&quot;</span><span class="p">:</span> <span class="n">distinct_inversions</span><span class="p">(</span><span class="n">pf</span> <span class="k">if</span> <span class="n">pf</span> <span class="k">else</span> <span class="n">pcs</span><span class="p">),</span>
-                <span class="s2">&quot;kh_size&quot;</span><span class="p">:</span> <span class="n">kh_complex_size</span><span class="p">(</span><span class="n">n</span><span class="p">),</span>
-                <span class="s2">&quot;hexachord_combinatorial&quot;</span><span class="p">:</span> <span class="n">combinatorial_property_hexachord</span><span class="p">(</span>
-                    <span class="n">pf</span> <span class="k">if</span> <span class="n">pf</span> <span class="k">else</span> <span class="n">pcs</span>
-                <span class="p">),</span>
-                <span class="s2">&quot;max_T_invariance&quot;</span><span class="p">:</span> <span class="n">inv</span><span class="p">[</span><span class="s2">&quot;max_T_invariance&quot;</span><span class="p">],</span>
-                <span class="s2">&quot;max_T_invariance_n&quot;</span><span class="p">:</span> <span class="n">inv</span><span class="p">[</span><span class="s2">&quot;max_T_invariance_n&quot;</span><span class="p">],</span>
-                <span class="s2">&quot;max_I_invariance&quot;</span><span class="p">:</span> <span class="n">inv</span><span class="p">[</span><span class="s2">&quot;max_I_invariance&quot;</span><span class="p">],</span>
-                <span class="s2">&quot;max_I_invariance_n&quot;</span><span class="p">:</span> <span class="n">inv</span><span class="p">[</span><span class="s2">&quot;max_I_invariance_n&quot;</span><span class="p">],</span>
-                <span class="s2">&quot;best_normal_order&quot;</span><span class="p">:</span> <span class="n">best_normal_order</span><span class="p">(</span><span class="n">pcs</span><span class="p">),</span>
-            <span class="p">}</span>
+            <span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">&quot;id_&quot;</span><span class="p">:</span> <span class="n">n</span><span class="p">,</span>
+                    <span class="s2">&quot;pcset&quot;</span><span class="p">:</span> <span class="n">pcs</span><span class="p">,</span>
+                    <span class="s2">&quot;cardinality&quot;</span><span class="p">:</span> <span class="n">card</span><span class="p">,</span>
+                    <span class="s2">&quot;contains_zero&quot;</span><span class="p">:</span> <span class="mi">0</span> <span class="ow">in</span> <span class="n">pcs</span><span class="p">,</span>
+                    <span class="s2">&quot;complement_id&quot;</span><span class="p">:</span> <span class="n">comp</span><span class="p">,</span>
+                    <span class="s2">&quot;t_prime_form&quot;</span><span class="p">:</span> <span class="n">tpf</span><span class="p">,</span>
+                    <span class="s2">&quot;prime_form&quot;</span><span class="p">:</span> <span class="n">pf</span><span class="p">,</span>
+                    <span class="s2">&quot;forte_name&quot;</span><span class="p">:</span> <span class="n">fn</span><span class="p">,</span>
+                    <span class="s2">&quot;is_forte_set&quot;</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">pcs</span> <span class="ow">and</span> <span class="n">pcs</span> <span class="o">==</span> <span class="n">pf</span> <span class="ow">and</span> <span class="n">pf</span> <span class="ow">in</span> <span class="n">PRIME_TO_FORTE</span><span class="p">),</span>
+                    <span class="s2">&quot;interval_vector&quot;</span><span class="p">:</span> <span class="n">iv</span><span class="p">,</span>
+                    <span class="s2">&quot;is_t_symmetric&quot;</span><span class="p">:</span> <span class="p">(</span>
+                        <span class="n">is_transpositionally_symmetric</span><span class="p">(</span><span class="n">pcs</span><span class="p">)</span> <span class="k">if</span> <span class="n">pcs</span> <span class="k">else</span> <span class="kc">False</span>
+                    <span class="p">),</span>
+                    <span class="c1"># New fields requested</span>
+                    <span class="s2">&quot;z_correspondent_prime_form&quot;</span><span class="p">:</span> <span class="n">z_pf</span><span class="p">,</span>
+                    <span class="s2">&quot;z_correspondent_forte_name&quot;</span><span class="p">:</span> <span class="p">(</span>
+                        <span class="n">PRIME_TO_FORTE</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">z_pf</span><span class="p">)</span> <span class="k">if</span> <span class="n">z_pf</span> <span class="k">else</span> <span class="kc">None</span>
+                    <span class="p">),</span>
+                    <span class="s2">&quot;n_T&quot;</span><span class="p">:</span> <span class="n">distinct_transpositions</span><span class="p">(</span><span class="n">pf</span> <span class="k">if</span> <span class="n">pf</span> <span class="k">else</span> <span class="n">pcs</span><span class="p">),</span>
+                    <span class="s2">&quot;n_I&quot;</span><span class="p">:</span> <span class="n">distinct_inversions</span><span class="p">(</span><span class="n">pf</span> <span class="k">if</span> <span class="n">pf</span> <span class="k">else</span> <span class="n">pcs</span><span class="p">),</span>
+                    <span class="s2">&quot;kh_size&quot;</span><span class="p">:</span> <span class="n">kh_complex_size</span><span class="p">(</span><span class="n">n</span><span class="p">),</span>
+                    <span class="s2">&quot;hexachord_combinatorial&quot;</span><span class="p">:</span> <span class="n">combinatorial_property_hexachord</span><span class="p">(</span>
+                        <span class="n">pf</span> <span class="k">if</span> <span class="n">pf</span> <span class="k">else</span> <span class="n">pcs</span>
+                    <span class="p">),</span>
+                    <span class="s2">&quot;max_T_invariance&quot;</span><span class="p">:</span> <span class="n">inv</span><span class="p">[</span><span class="s2">&quot;max_T_invariance&quot;</span><span class="p">],</span>
+                    <span class="s2">&quot;max_T_invariance_n&quot;</span><span class="p">:</span> <span class="n">inv</span><span class="p">[</span><span class="s2">&quot;max_T_invariance_n&quot;</span><span class="p">],</span>
+                    <span class="s2">&quot;max_I_invariance&quot;</span><span class="p">:</span> <span class="n">inv</span><span class="p">[</span><span class="s2">&quot;max_I_invariance&quot;</span><span class="p">],</span>
+                    <span class="s2">&quot;max_I_invariance_n&quot;</span><span class="p">:</span> <span class="n">inv</span><span class="p">[</span><span class="s2">&quot;max_I_invariance_n&quot;</span><span class="p">],</span>
+                    <span class="s2">&quot;best_normal_order&quot;</span><span class="p">:</span> <span class="n">best_normal_order</span><span class="p">(</span><span class="n">pcs</span><span class="p">),</span>
+                <span class="p">}</span>
+                <span class="o">|</span> <span class="n">_pcset_chord_scale_metadata</span><span class="p">(</span><span class="n">pcs</span><span class="p">)</span>
+            <span class="p">)</span>
         <span class="p">)</span>
 
     <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span></div>
@@ -1073,6 +1393,39 @@
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ids</span><span class="p">):</span>
             <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span> <span class="p">:]:</span>
                 <span class="n">links</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">&quot;source&quot;</span><span class="p">:</span> <span class="n">a</span><span class="p">,</span> <span class="s2">&quot;target&quot;</span><span class="p">:</span> <span class="n">b</span><span class="p">})</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">links</span><span class="p">)</span> <span class="k">if</span> <span class="n">links</span> <span class="k">else</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;source&quot;</span><span class="p">,</span> <span class="s2">&quot;target&quot;</span><span class="p">])</span></div>
+
+
+
+<div class="viewcode-block" id="build_t_equivalence_links_df">
+<a class="viewcode-back" href="../../module_docs/atonal/base.html#atonal.base.build_t_equivalence_links_df">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_t_equivalence_links_df</span><span class="p">(</span><span class="n">nodes_df</span><span class="p">:</span> <span class="s2">&quot;Any&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;Any&quot;</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Links between all nodes in the same transposition (T) class.</span>
+
+<span class="sd">    This is the relationship you described as “rotation equivalence in $\mathbb{Z}_{12}$”.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    - This differs from :func:`build_ti_equivalence_links_df`, which uses T/I.</span>
+<span class="sd">      Here we do *not* identify inversions.</span>
+<span class="sd">    - By default, uses the `t_prime_form` column computed by nodes builders.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+    <span class="n">links</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">nodes_df</span><span class="p">[</span><span class="n">nodes_df</span><span class="p">[</span><span class="s2">&quot;cardinality&quot;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="s2">&quot;t_prime_form&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">t_prime_form</span><span class="o">=</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;pcset&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">transposition_prime_form</span><span class="p">))</span>
+
+    <span class="n">groups</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;t_prime_form&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">groups</span>
+    <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">idxs</span> <span class="ow">in</span> <span class="n">groups</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">idxs</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">ids</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">idxs</span><span class="p">,</span> <span class="s2">&quot;id_&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ids</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span> <span class="p">:]:</span>
+                <span class="n">links</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">&quot;source&quot;</span><span class="p">:</span> <span class="n">a</span><span class="p">,</span> <span class="s2">&quot;target&quot;</span><span class="p">:</span> <span class="n">b</span><span class="p">})</span>
+
     <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">links</span><span class="p">)</span> <span class="k">if</span> <span class="n">links</span> <span class="k">else</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;source&quot;</span><span class="p">,</span> <span class="s2">&quot;target&quot;</span><span class="p">])</span></div>
 
 
@@ -1713,11 +2066,18 @@
 <div class="viewcode-block" id="transitive_reduction_links">
 <a class="viewcode-back" href="../../module_docs/atonal/base.html#atonal.base.transitive_reduction_links">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">transitive_reduction_links</span><span class="p">(</span>
-    <span class="n">adjacency</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">]],</span>
+    <span class="n">graph</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">require_dag</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Compute a transitive reduction of a directed graph given as adjacency lists.</span>
+    <span class="n">source_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;source&quot;</span><span class="p">,</span>
+    <span class="n">target_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;target&quot;</span><span class="p">,</span>
+    <span class="n">nodes</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="n">Hashable</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Compute a transitive reduction of a directed graph.</span>
+
+<span class="sd">    Input can be either:</span>
+<span class="sd">    - adjacency lists (``Sequence[Sequence[int]]``) indexed by node index</span>
+<span class="sd">    - an edge-list DataFrame (with ``source_col``/``target_col`` columns)</span>
 
 <span class="sd">    This removes an edge $u \to v$ if there exists an alternate path from $u$ to</span>
 <span class="sd">    $v$ of length $\ge 2$.</span>
@@ -1728,16 +2088,46 @@
 <span class="sd">          this function refuses cyclic graphs.</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        adjacency: adjacency lists indexed by node index.</span>
+<span class="sd">        graph: adjacency lists OR a pandas edge list.</span>
 <span class="sd">        require_dag: if True, raise ValueError when cycles are detected.</span>
+<span class="sd">        source_col: when ``graph`` is a DataFrame, the source column name.</span>
+<span class="sd">        target_col: when ``graph`` is a DataFrame, the target column name.</span>
+<span class="sd">        nodes: optional explicit node list (DataFrame mode only).</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        A new adjacency list with transitive edges removed.</span>
+<span class="sd">        Same “shape” as input:</span>
+<span class="sd">        - adjacency list in, adjacency list out</span>
+<span class="sd">        - DataFrame in, DataFrame out</span>
 
 <span class="sd">    &gt;&gt;&gt; adj = [[1, 2], [2], []]  # 0-&gt;1-&gt;2 and 0-&gt;2 (transitive)</span>
 <span class="sd">    &gt;&gt;&gt; transitive_reduction_links(adj)</span>
 <span class="sd">    [[1], [2], []]</span>
 <span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">transitive_reduction_links_df</span><span class="p">(</span>
+                <span class="n">graph</span><span class="p">,</span>
+                <span class="n">source_col</span><span class="o">=</span><span class="n">source_col</span><span class="p">,</span>
+                <span class="n">target_col</span><span class="o">=</span><span class="n">target_col</span><span class="p">,</span>
+                <span class="n">require_dag</span><span class="o">=</span><span class="n">require_dag</span><span class="p">,</span>
+                <span class="n">nodes</span><span class="o">=</span><span class="n">nodes</span><span class="p">,</span>
+            <span class="p">)</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="k">return</span> <span class="n">_transitive_reduction_adjacency</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">require_dag</span><span class="o">=</span><span class="n">require_dag</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_transitive_reduction_adjacency</span><span class="p">(</span>
+    <span class="n">adjacency</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">]],</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">require_dag</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Adjacency-list implementation of transitive reduction.&quot;&quot;&quot;</span>
 
     <span class="n">adj</span> <span class="o">=</span> <span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">neigh</span><span class="p">))</span> <span class="k">for</span> <span class="n">neigh</span> <span class="ow">in</span> <span class="n">adjacency</span><span class="p">]</span>
     <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">adj</span><span class="p">)</span>
@@ -1775,8 +2165,257 @@
             <span class="n">kept</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
         <span class="n">reduced</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">kept</span><span class="p">)</span>
 
-    <span class="k">return</span> <span class="n">reduced</span></div>
+    <span class="k">return</span> <span class="n">reduced</span>
 
+
+<div class="viewcode-block" id="transitive_closure_links">
+<a class="viewcode-back" href="../../module_docs/atonal/base.html#atonal.base.transitive_closure_links">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">transitive_closure_links</span><span class="p">(</span>
+    <span class="n">graph</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">require_dag</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">include_self</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">source_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;source&quot;</span><span class="p">,</span>
+    <span class="n">target_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;target&quot;</span><span class="p">,</span>
+    <span class="n">nodes</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="n">Hashable</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Compute the transitive closure (a.k.a. transitive completion) of a digraph.</span>
+
+<span class="sd">    Input can be either:</span>
+<span class="sd">    - adjacency lists (``Sequence[Sequence[int]]``) indexed by node index</span>
+<span class="sd">    - an edge-list DataFrame (with ``source_col``/``target_col`` columns)</span>
+
+<span class="sd">    This adds an edge $u \to v$ whenever there exists a directed path from $u$ to</span>
+<span class="sd">    $v$ of length $\ge 1$.</span>
+
+<span class="sd">    Notes:</span>
+<span class="sd">        - For DAGs, this uses an efficient dynamic-programming approach.</span>
+<span class="sd">        - For graphs with cycles, closure is still well-defined (reachability),</span>
+<span class="sd">          but if ``require_dag=True`` we raise to avoid surprises.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        graph: adjacency lists OR a pandas edge list.</span>
+<span class="sd">        require_dag: if True, raise ValueError when cycles are detected.</span>
+<span class="sd">        include_self: if True, include self-reachability (u -&gt; u).</span>
+<span class="sd">        source_col: when ``graph`` is a DataFrame, the source column name.</span>
+<span class="sd">        target_col: when ``graph`` is a DataFrame, the target column name.</span>
+<span class="sd">        nodes: optional explicit node list (DataFrame mode only).</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Same “shape” as input:</span>
+<span class="sd">        - adjacency list in, adjacency list out</span>
+<span class="sd">        - DataFrame in, DataFrame out</span>
+
+<span class="sd">    &gt;&gt;&gt; adj = [[1], [2], []]  # 0-&gt;1-&gt;2</span>
+<span class="sd">    &gt;&gt;&gt; transitive_closure_links(adj)</span>
+<span class="sd">    [[1, 2], [2], []]</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">transitive_closure_links_df</span><span class="p">(</span>
+                <span class="n">graph</span><span class="p">,</span>
+                <span class="n">source_col</span><span class="o">=</span><span class="n">source_col</span><span class="p">,</span>
+                <span class="n">target_col</span><span class="o">=</span><span class="n">target_col</span><span class="p">,</span>
+                <span class="n">require_dag</span><span class="o">=</span><span class="n">require_dag</span><span class="p">,</span>
+                <span class="n">include_self</span><span class="o">=</span><span class="n">include_self</span><span class="p">,</span>
+                <span class="n">nodes</span><span class="o">=</span><span class="n">nodes</span><span class="p">,</span>
+            <span class="p">)</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="k">return</span> <span class="n">_transitive_closure_adjacency</span><span class="p">(</span>
+        <span class="n">graph</span><span class="p">,</span> <span class="n">require_dag</span><span class="o">=</span><span class="n">require_dag</span><span class="p">,</span> <span class="n">include_self</span><span class="o">=</span><span class="n">include_self</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_transitive_closure_adjacency</span><span class="p">(</span>
+    <span class="n">adjacency</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">]],</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">require_dag</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">include_self</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Adjacency-list implementation of transitive closure.&quot;&quot;&quot;</span>
+
+    <span class="n">adj</span> <span class="o">=</span> <span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">neigh</span><span class="p">))</span> <span class="k">for</span> <span class="n">neigh</span> <span class="ow">in</span> <span class="n">adjacency</span><span class="p">]</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">adj</span><span class="p">)</span>
+
+    <span class="n">topo</span> <span class="o">=</span> <span class="n">_topological_order</span><span class="p">(</span><span class="n">adj</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">topo</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">require_dag</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">&quot;Graph has cycles; transitive closure is well-defined, but &quot;</span>
+                <span class="s2">&quot;require_dag=True. Set require_dag=False to proceed.&quot;</span>
+            <span class="p">)</span>
+        <span class="n">closure</span> <span class="o">=</span> <span class="n">_transitive_closure_general</span><span class="p">(</span><span class="n">adj</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">reachable</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Set</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[</span><span class="nb">set</span><span class="p">()</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span>
+        <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="n">topo</span><span class="p">):</span>
+            <span class="n">r</span><span class="p">:</span> <span class="n">Set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">adj</span><span class="p">[</span><span class="n">u</span><span class="p">]:</span>
+                <span class="n">r</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+                <span class="n">r</span> <span class="o">|=</span> <span class="n">reachable</span><span class="p">[</span><span class="n">v</span><span class="p">]</span>
+            <span class="n">reachable</span><span class="p">[</span><span class="n">u</span><span class="p">]</span> <span class="o">=</span> <span class="n">r</span>
+        <span class="n">closure</span> <span class="o">=</span> <span class="p">[</span><span class="nb">sorted</span><span class="p">(</span><span class="n">rs</span><span class="p">)</span> <span class="k">for</span> <span class="n">rs</span> <span class="ow">in</span> <span class="n">reachable</span><span class="p">]</span>
+
+    <span class="k">if</span> <span class="n">include_self</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">u</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">closure</span><span class="p">[</span><span class="n">u</span><span class="p">]:</span>
+                <span class="n">closure</span><span class="p">[</span><span class="n">u</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">u</span><span class="p">]</span> <span class="o">+</span> <span class="n">closure</span><span class="p">[</span><span class="n">u</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">closure</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_transitive_closure_general</span><span class="p">(</span><span class="n">adjacency</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Transitive closure for general directed graphs (including cycles).&quot;&quot;&quot;</span>
+
+    <span class="n">adj</span> <span class="o">=</span> <span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">neigh</span><span class="p">))</span> <span class="k">for</span> <span class="n">neigh</span> <span class="ow">in</span> <span class="n">adjacency</span><span class="p">]</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">adj</span><span class="p">)</span>
+    <span class="n">closure</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="n">seen</span> <span class="o">=</span> <span class="p">{</span><span class="n">u</span><span class="p">}</span>
+        <span class="n">stack</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">adj</span><span class="p">[</span><span class="n">u</span><span class="p">])</span>
+        <span class="k">while</span> <span class="n">stack</span><span class="p">:</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+            <span class="n">stack</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">adj</span><span class="p">[</span><span class="n">v</span><span class="p">])</span>
+
+        <span class="n">seen</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+        <span class="n">closure</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">seen</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">closure</span>
+
+
+<div class="viewcode-block" id="transitive_reduction_links_df">
+<a class="viewcode-back" href="../../module_docs/atonal/base.html#atonal.base.transitive_reduction_links_df">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">transitive_reduction_links_df</span><span class="p">(</span>
+    <span class="n">links_df</span><span class="p">:</span> <span class="s2">&quot;Any&quot;</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">source_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;source&quot;</span><span class="p">,</span>
+    <span class="n">target_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;target&quot;</span><span class="p">,</span>
+    <span class="n">require_dag</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">nodes</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="n">Hashable</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;Any&quot;</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Transitive reduction for an edge-list DataFrame.</span>
+
+<span class="sd">    The returned DataFrame contains only ``source_col`` and ``target_col``.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        links_df: DataFrame with at least source/target columns.</span>
+<span class="sd">        source_col: name of source column.</span>
+<span class="sd">        target_col: name of target column.</span>
+<span class="sd">        require_dag: if True, refuse cyclic graphs.</span>
+<span class="sd">        nodes: Optional explicit node list; if None, inferred from edges.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        A pandas DataFrame with transitively reduced edges.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+    <span class="n">adjacency</span><span class="p">,</span> <span class="n">idx_to_node</span> <span class="o">=</span> <span class="n">_links_df_to_adjacency</span><span class="p">(</span>
+        <span class="n">links_df</span><span class="p">,</span>
+        <span class="n">source_col</span><span class="o">=</span><span class="n">source_col</span><span class="p">,</span>
+        <span class="n">target_col</span><span class="o">=</span><span class="n">target_col</span><span class="p">,</span>
+        <span class="n">nodes</span><span class="o">=</span><span class="n">nodes</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">reduced</span> <span class="o">=</span> <span class="n">_transitive_reduction_adjacency</span><span class="p">(</span><span class="n">adjacency</span><span class="p">,</span> <span class="n">require_dag</span><span class="o">=</span><span class="n">require_dag</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_adjacency_to_links_df</span><span class="p">(</span><span class="n">reduced</span><span class="p">,</span> <span class="n">idx_to_node</span><span class="p">,</span> <span class="n">source_col</span><span class="p">,</span> <span class="n">target_col</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="transitive_closure_links_df">
+<a class="viewcode-back" href="../../module_docs/atonal/base.html#atonal.base.transitive_closure_links_df">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">transitive_closure_links_df</span><span class="p">(</span>
+    <span class="n">links_df</span><span class="p">:</span> <span class="s2">&quot;Any&quot;</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">source_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;source&quot;</span><span class="p">,</span>
+    <span class="n">target_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;target&quot;</span><span class="p">,</span>
+    <span class="n">require_dag</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">include_self</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">nodes</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="n">Hashable</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;Any&quot;</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Transitive closure (completion) for an edge-list DataFrame.</span>
+
+<span class="sd">    The returned DataFrame contains only ``source_col`` and ``target_col``.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        links_df: DataFrame with at least source/target columns.</span>
+<span class="sd">        source_col: name of source column.</span>
+<span class="sd">        target_col: name of target column.</span>
+<span class="sd">        require_dag: if True, refuse cyclic graphs.</span>
+<span class="sd">        include_self: if True, include self edges (u -&gt; u).</span>
+<span class="sd">        nodes: Optional explicit node list; if None, inferred from edges.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        A pandas DataFrame containing all reachability edges.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+    <span class="n">adjacency</span><span class="p">,</span> <span class="n">idx_to_node</span> <span class="o">=</span> <span class="n">_links_df_to_adjacency</span><span class="p">(</span>
+        <span class="n">links_df</span><span class="p">,</span>
+        <span class="n">source_col</span><span class="o">=</span><span class="n">source_col</span><span class="p">,</span>
+        <span class="n">target_col</span><span class="o">=</span><span class="n">target_col</span><span class="p">,</span>
+        <span class="n">nodes</span><span class="o">=</span><span class="n">nodes</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">closure</span> <span class="o">=</span> <span class="n">_transitive_closure_adjacency</span><span class="p">(</span>
+        <span class="n">adjacency</span><span class="p">,</span> <span class="n">require_dag</span><span class="o">=</span><span class="n">require_dag</span><span class="p">,</span> <span class="n">include_self</span><span class="o">=</span><span class="n">include_self</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">_adjacency_to_links_df</span><span class="p">(</span><span class="n">closure</span><span class="p">,</span> <span class="n">idx_to_node</span><span class="p">,</span> <span class="n">source_col</span><span class="p">,</span> <span class="n">target_col</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_links_df_to_adjacency</span><span class="p">(</span>
+    <span class="n">links_df</span><span class="p">:</span> <span class="s2">&quot;Any&quot;</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">source_col</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">target_col</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">nodes</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="n">Hashable</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]],</span> <span class="n">List</span><span class="p">[</span><span class="n">Hashable</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert a (source,target) edge list to adjacency (index-based).</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        (adjacency, idx_to_node)</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">if</span> <span class="n">nodes</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">src</span> <span class="o">=</span> <span class="n">links_df</span><span class="p">[</span><span class="n">source_col</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+        <span class="n">tgt</span> <span class="o">=</span> <span class="n">links_df</span><span class="p">[</span><span class="n">target_col</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+        <span class="n">nodes</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">src</span> <span class="o">+</span> <span class="n">tgt</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">nodes</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">nodes</span><span class="p">)</span>
+
+    <span class="n">node_to_idx</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">nodes</span><span class="p">)}</span>
+    <span class="n">adjacency</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[[]</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">nodes</span><span class="p">))]</span>
+    <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">links_df</span><span class="p">[</span><span class="n">source_col</span><span class="p">],</span> <span class="n">links_df</span><span class="p">[</span><span class="n">target_col</span><span class="p">]):</span>
+        <span class="n">si</span> <span class="o">=</span> <span class="n">node_to_idx</span><span class="p">[</span><span class="n">s</span><span class="p">]</span>
+        <span class="n">ti</span> <span class="o">=</span> <span class="n">node_to_idx</span><span class="p">[</span><span class="n">t</span><span class="p">]</span>
+        <span class="n">adjacency</span><span class="p">[</span><span class="n">si</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ti</span><span class="p">)</span>
+
+    <span class="n">adjacency</span> <span class="o">=</span> <span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">neigh</span><span class="p">))</span> <span class="k">for</span> <span class="n">neigh</span> <span class="ow">in</span> <span class="n">adjacency</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">adjacency</span><span class="p">,</span> <span class="n">nodes</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_adjacency_to_links_df</span><span class="p">(</span>
+    <span class="n">adjacency</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">]],</span>
+    <span class="n">idx_to_node</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Hashable</span><span class="p">],</span>
+    <span class="n">source_col</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">target_col</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;Any&quot;</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert index-based adjacency to a (source,target) edge list DataFrame.&quot;&quot;&quot;</span>
+
+    <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+    <span class="n">edges</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Hashable</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">outs</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">adjacency</span><span class="p">):</span>
+        <span class="n">src</span> <span class="o">=</span> <span class="n">idx_to_node</span><span class="p">[</span><span class="n">u</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">outs</span><span class="p">:</span>
+            <span class="n">edges</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="n">source_col</span><span class="p">:</span> <span class="n">src</span><span class="p">,</span> <span class="n">target_col</span><span class="p">:</span> <span class="n">idx_to_node</span><span class="p">[</span><span class="n">v</span><span class="p">]})</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="n">source_col</span><span class="p">,</span> <span class="n">target_col</span><span class="p">])</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_topological_order</span><span class="p">(</span><span class="n">adjacency</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]]:</span>
@@ -2166,7 +2805,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright NO COPYRIGHT.</p>
+    <p></p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

@@ -2,5 +2,6 @@
    :maxdepth: 2
    :caption: Contents:
 
+   module_docs/atonal
    module_docs/atonal/base
-   module_docs/atonal/tests/test_chordspace
+   module_docs/atonal/tests/test_base
