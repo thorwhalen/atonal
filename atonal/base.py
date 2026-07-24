@@ -229,7 +229,7 @@ def prime_form(pc_set: Iterable[int]) -> Tuple[int, ...]:
 
 
 def transposition_prime_form(pc_set: Iterable[int]) -> Tuple[int, ...]:
-    """Compute a canonical representative under transposition (T) only.
+    r"""Compute a canonical representative under transposition (T) only.
 
     This corresponds to “rotation equivalence in $\mathbb{Z}_{12}$”: two pc-sets are
     equivalent iff one is a transposition of the other.
@@ -238,9 +238,11 @@ def transposition_prime_form(pc_set: Iterable[int]) -> Tuple[int, ...]:
     -----
     - This is *finer* than Forte's T/I prime form (no inversion folding).
 
+    >>> # a major scale and one of its transpositions share a T-prime-form
     >>> transposition_prime_form((0, 2, 4, 5, 7, 9, 11)) == transposition_prime_form((0, 2, 3, 5, 7, 9, 10))
     True
-    >>> transposition_prime_form((0, 2, 4, 5, 7, 9, 11)) == transposition_prime_form((0, 2, 3, 5, 7, 8, 10))
+    >>> # the harmonic minor is a genuinely different set (not a transposition of major)
+    >>> transposition_prime_form((0, 2, 4, 5, 7, 9, 11)) == transposition_prime_form((0, 2, 3, 5, 7, 8, 11))
     False
     """
     pcs = tuple(sorted(set(pc_set)))
@@ -1240,7 +1242,7 @@ def build_ti_equivalence_links_df(nodes_df: "Any") -> "Any":
 
 
 def build_t_equivalence_links_df(nodes_df: "Any") -> "Any":
-    """Links between all nodes in the same transposition (T) class.
+    r"""Links between all nodes in the same transposition (T) class.
 
     This is the relationship you described as “rotation equivalence in $\mathbb{Z}_{12}$”.
 
