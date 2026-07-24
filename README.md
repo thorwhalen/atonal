@@ -51,7 +51,7 @@ You can load it with pandas:
 ```python
 import pandas as pd
 
-nodes = pd.read_parquet('misc/tables/pitch_class_sets/pitch_class_sets.parquet')
+nodes = pd.read_parquet("misc/tables/pitch_class_sets/pitch_class_sets.parquet")
 ```
 
 Field guide:
@@ -157,11 +157,14 @@ Load example:
 ```python
 import pandas as pd
 
-nodes = pd.read_parquet('misc/tables/pitch_class_sets/pitch_class_sets.parquet')
-links = pd.read_parquet('misc/tables/pitch_class_sets/links/immediate_subset_links.parquet')
+nodes = pd.read_parquet("misc/tables/pitch_class_sets/pitch_class_sets.parquet")
+links = pd.read_parquet(
+    "misc/tables/pitch_class_sets/links/immediate_subset_links.parquet"
+)
 
-edges = links.merge(nodes.add_prefix('src_'), left_on='source', right_on='src_id_') \
-						.merge(nodes.add_prefix('tgt_'), left_on='target', right_on='tgt_id_')
+edges = links.merge(
+    nodes.add_prefix("src_"), left_on="source", right_on="src_id_"
+).merge(nodes.add_prefix("tgt_"), left_on="target", right_on="tgt_id_")
 ```
 
 Link tables and meanings:

@@ -832,11 +832,9 @@ def _sort_by_preference(
 
 
 @lru_cache(maxsize=1)
-def _pcset_name_tables() -> (
-    tuple[
-        dict[tuple[int, ...], tuple[str, ...]], dict[tuple[int, ...], tuple[str, ...]]
-    ]
-):
+def _pcset_name_tables() -> tuple[
+    dict[tuple[int, ...], tuple[str, ...]], dict[tuple[int, ...], tuple[str, ...]]
+]:
     """Build lookup tables mapping normalized pcsets to (scale|chord) names.
 
     The tables are derived from `tonal.notes.scale_quality` and
