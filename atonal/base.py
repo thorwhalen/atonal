@@ -2595,8 +2595,8 @@ def compute_links(
         except ValueError as e:
             raise ValueError(
                 "reduce_transitive needs links that never lead back to the same chord. "
-                "Two voicings with the same pitch classes are subsets of each other: "
-                "keep one of them in the table."
+                "With 'subset' links, two voicings with the same pitch classes do, as "
+                "each is a subset of the other: keep one of them in the table."
             ) from e
 
     return [[ids[j] for j in js] for js in adjacency_idx]
