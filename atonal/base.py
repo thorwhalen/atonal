@@ -530,6 +530,106 @@ FORTE_CLASSES: Dict[Tuple[int, ...], str] = {
     (0, 2, 3, 5, 7, 9): "6-33",
     (0, 1, 3, 5, 7, 9): "6-34",
     (0, 2, 4, 6, 8, 10): "6-35",
+    (0, 1, 2, 3, 4, 7): "6-Z36",
+    (0, 1, 2, 3, 4, 8): "6-Z37",
+    (0, 1, 2, 3, 7, 8): "6-Z38",
+    (0, 2, 3, 4, 5, 8): "6-Z39",
+    (0, 1, 2, 3, 5, 8): "6-Z40",
+    (0, 1, 2, 3, 6, 8): "6-Z41",
+    (0, 1, 2, 3, 6, 9): "6-Z42",
+    (0, 1, 2, 5, 6, 8): "6-Z43",
+    (0, 1, 2, 5, 6, 9): "6-Z44",
+    (0, 2, 3, 4, 6, 9): "6-Z45",
+    (0, 1, 2, 4, 6, 9): "6-Z46",
+    (0, 1, 2, 4, 7, 9): "6-Z47",
+    (0, 1, 2, 5, 7, 9): "6-Z48",
+    (0, 1, 3, 4, 7, 9): "6-Z49",
+    (0, 1, 4, 6, 7, 9): "6-Z50",
+}
+
+# The prime forms of 7 to 9 notes, by Forte label, as Allen Forte lists them in "The
+# Structure of Atonal Music" (1973). FORTE_CLASSES has those of 3 to 6 notes. They are
+# written out, not computed, for validate_prime_forms to compare prime_form() with.
+_FORTE_PRIME_FORMS_7_TO_9: Dict[str, Tuple[int, ...]] = {
+    "7-1": (0, 1, 2, 3, 4, 5, 6),
+    "7-2": (0, 1, 2, 3, 4, 5, 7),
+    "7-3": (0, 1, 2, 3, 4, 5, 8),
+    "7-4": (0, 1, 2, 3, 4, 6, 7),
+    "7-5": (0, 1, 2, 3, 5, 6, 7),
+    "7-6": (0, 1, 2, 3, 4, 7, 8),
+    "7-7": (0, 1, 2, 3, 6, 7, 8),
+    "7-8": (0, 2, 3, 4, 5, 6, 8),
+    "7-9": (0, 1, 2, 3, 4, 6, 8),
+    "7-10": (0, 1, 2, 3, 4, 6, 9),
+    "7-11": (0, 1, 3, 4, 5, 6, 8),
+    "7-Z12": (0, 1, 2, 3, 4, 7, 9),
+    "7-13": (0, 1, 2, 4, 5, 6, 8),
+    "7-14": (0, 1, 2, 3, 5, 7, 8),
+    "7-15": (0, 1, 2, 4, 6, 7, 8),
+    "7-16": (0, 1, 2, 3, 5, 6, 9),
+    "7-Z17": (0, 1, 2, 4, 5, 6, 9),
+    "7-Z18": (0, 1, 2, 3, 5, 8, 9),
+    "7-19": (0, 1, 2, 3, 6, 7, 9),
+    "7-20": (0, 1, 2, 4, 7, 8, 9),
+    "7-21": (0, 1, 2, 4, 5, 8, 9),
+    "7-22": (0, 1, 2, 5, 6, 8, 9),
+    "7-23": (0, 2, 3, 4, 5, 7, 9),
+    "7-24": (0, 1, 2, 3, 5, 7, 9),
+    "7-25": (0, 2, 3, 4, 6, 7, 9),
+    "7-26": (0, 1, 3, 4, 5, 7, 9),
+    "7-27": (0, 1, 2, 4, 5, 7, 9),
+    "7-28": (0, 1, 3, 5, 6, 7, 9),
+    "7-29": (0, 1, 2, 4, 6, 7, 9),
+    "7-30": (0, 1, 2, 4, 6, 8, 9),
+    "7-31": (0, 1, 3, 4, 6, 7, 9),
+    "7-32": (0, 1, 3, 4, 6, 8, 9),
+    "7-33": (0, 1, 2, 4, 6, 8, 10),
+    "7-34": (0, 1, 3, 4, 6, 8, 10),
+    "7-35": (0, 1, 3, 5, 6, 8, 10),
+    "7-Z36": (0, 1, 2, 3, 5, 6, 8),
+    "7-Z37": (0, 1, 3, 4, 5, 7, 8),
+    "7-Z38": (0, 1, 2, 4, 5, 7, 8),
+    "8-1": (0, 1, 2, 3, 4, 5, 6, 7),
+    "8-2": (0, 1, 2, 3, 4, 5, 6, 8),
+    "8-3": (0, 1, 2, 3, 4, 5, 6, 9),
+    "8-4": (0, 1, 2, 3, 4, 5, 7, 8),
+    "8-5": (0, 1, 2, 3, 4, 6, 7, 8),
+    "8-6": (0, 1, 2, 3, 5, 6, 7, 8),
+    "8-7": (0, 1, 2, 3, 4, 5, 8, 9),
+    "8-8": (0, 1, 2, 3, 4, 7, 8, 9),
+    "8-9": (0, 1, 2, 3, 6, 7, 8, 9),
+    "8-10": (0, 2, 3, 4, 5, 6, 7, 9),
+    "8-11": (0, 1, 2, 3, 4, 5, 7, 9),
+    "8-12": (0, 1, 3, 4, 5, 6, 7, 9),
+    "8-13": (0, 1, 2, 3, 4, 6, 7, 9),
+    "8-14": (0, 1, 2, 4, 5, 6, 7, 9),
+    "8-Z15": (0, 1, 2, 3, 4, 6, 8, 9),
+    "8-16": (0, 1, 2, 3, 5, 7, 8, 9),
+    "8-17": (0, 1, 3, 4, 5, 6, 8, 9),
+    "8-18": (0, 1, 2, 3, 5, 6, 8, 9),
+    "8-19": (0, 1, 2, 4, 5, 6, 8, 9),
+    "8-20": (0, 1, 2, 4, 5, 7, 8, 9),
+    "8-21": (0, 1, 2, 3, 4, 6, 8, 10),
+    "8-22": (0, 1, 2, 3, 5, 6, 8, 10),
+    "8-23": (0, 1, 2, 3, 5, 7, 8, 10),
+    "8-24": (0, 1, 2, 4, 5, 6, 8, 10),
+    "8-25": (0, 1, 2, 4, 6, 7, 8, 10),
+    "8-26": (0, 1, 2, 4, 5, 7, 9, 10),
+    "8-27": (0, 1, 2, 4, 5, 7, 8, 10),
+    "8-28": (0, 1, 3, 4, 6, 7, 9, 10),
+    "8-Z29": (0, 1, 2, 3, 5, 6, 7, 9),
+    "9-1": (0, 1, 2, 3, 4, 5, 6, 7, 8),
+    "9-2": (0, 1, 2, 3, 4, 5, 6, 7, 9),
+    "9-3": (0, 1, 2, 3, 4, 5, 6, 8, 9),
+    "9-4": (0, 1, 2, 3, 4, 5, 7, 8, 9),
+    "9-5": (0, 1, 2, 3, 4, 6, 7, 8, 9),
+    "9-6": (0, 1, 2, 3, 4, 5, 6, 8, 10),
+    "9-7": (0, 1, 2, 3, 4, 5, 7, 8, 10),
+    "9-8": (0, 1, 2, 3, 4, 6, 7, 8, 10),
+    "9-9": (0, 1, 2, 3, 5, 6, 7, 8, 10),
+    "9-10": (0, 1, 2, 3, 4, 6, 7, 9, 10),
+    "9-11": (0, 1, 2, 3, 5, 6, 7, 9, 10),
+    "9-12": (0, 1, 2, 4, 5, 6, 8, 9, 10),
 }
 
 PRIME_TO_FORTE: Dict[Tuple[int, ...], str] = dict(FORTE_CLASSES)
@@ -759,10 +859,12 @@ def validate_prime_forms(nodes_df: Optional["Any"] = None) -> Optional["Any"]:
 
     This validation function checks that the prime form computation in this
     module matches the canonical Forte prime forms for all 208 set classes
-    (cardinality 3-9).
+    (cardinality 3-9), for each of the sets in the class. The canonical forms are a
+    published list, not computed here.
 
     Args:
-        nodes_df: Optional pre-built nodes DataFrame. If None, builds it.
+        nodes_df: Optional pre-built nodes DataFrame, whose `prime_form` column is
+            checked too. If None, checks prime_form() alone, on every pc-set.
 
     Returns:
         None if all prime forms match, otherwise a DataFrame of discrepancies.
@@ -771,32 +873,36 @@ def validate_prime_forms(nodes_df: Optional["Any"] = None) -> Optional["Any"]:
     """
     import pandas as pd
 
-    # Load or build reference data
-    if nodes_df is None:
-        nodes_df = build_pcset_nodes_df()
+    published = {name: pf for pf, name in FORTE_CLASSES.items()}
+    published |= _FORTE_PRIME_FORMS_7_TO_9
+    class_of = {
+        transpose(form, n): (name, pf)
+        for name, pf in published.items()
+        for form in (pf, invert(pf))
+        for n in range(12)
+    }
 
-    # Test all 208 Forte set classes (card 3-9)
-    forte_sets = nodes_df[
-        (nodes_df["cardinality"] >= 3)
-        & (nodes_df["cardinality"] <= 9)
-        & (nodes_df["is_forte_set"] == True)
-    ]
+    if nodes_df is None:
+        rows = ((pcset, prime_form(pcset)) for pcset in map(_int_to_pcset, range(4096)))
+    else:
+        rows = zip(nodes_df["pcset"], nodes_df["prime_form"])
 
     discrepancies = []
-    for idx, row in forte_sets.iterrows():
-        pcset = row["pcset"]
-        computed_prime = prime_form(pcset)
-        expected_prime = row["prime_form"]
-
-        if computed_prime != expected_prime:
-            discrepancies.append(
-                {
-                    "forte_name": row["forte_name"],
-                    "input": pcset,
-                    "computed": computed_prime,
-                    "expected": expected_prime,
-                }
-            )
+    for pcset, listed_prime in rows:
+        pcset = tuple(int(pc) for pc in pcset)
+        if not 3 <= len(pcset) <= 9:
+            continue
+        name, expected_prime = class_of.get(frozenset(pcset), (None, None))
+        for computed_prime in {tuple(listed_prime), prime_form(pcset)}:
+            if computed_prime != expected_prime:
+                discrepancies.append(
+                    {
+                        "forte_name": name,
+                        "input": pcset,
+                        "computed": computed_prime,
+                        "expected": expected_prime,
+                    }
+                )
 
     if discrepancies:
         print(f"WARNING: {len(discrepancies)} prime form mismatches!")
@@ -1860,6 +1966,15 @@ def generate_graph_default() -> Dict[int, List[int]]:
 DEFAULT_WARNING_THRESHOLD = 10000  # warn if processing more than this many combinations
 
 
+def _is_dataframe(obj: Any) -> bool:
+    """Whether ``obj`` is a pandas DataFrame; pandas is optional."""
+    try:
+        import pandas as pd
+    except ImportError:
+        return False
+    return isinstance(obj, pd.DataFrame)
+
+
 def transitive_reduction_links(
     graph: Any,
     *,
@@ -1899,19 +2014,14 @@ def transitive_reduction_links(
     [[1], [2], []]
     """
 
-    try:
-        import pandas as pd
-
-        if isinstance(graph, pd.DataFrame):
-            return transitive_reduction_links_df(
-                graph,
-                source_col=source_col,
-                target_col=target_col,
-                require_dag=require_dag,
-                nodes=nodes,
-            )
-    except Exception:
-        pass
+    if _is_dataframe(graph):
+        return transitive_reduction_links_df(
+            graph,
+            source_col=source_col,
+            target_col=target_col,
+            require_dag=require_dag,
+            nodes=nodes,
+        )
 
     return _transitive_reduction_adjacency(graph, require_dag=require_dag)
 
@@ -2003,20 +2113,15 @@ def transitive_closure_links(
     [[1, 2], [2], []]
     """
 
-    try:
-        import pandas as pd
-
-        if isinstance(graph, pd.DataFrame):
-            return transitive_closure_links_df(
-                graph,
-                source_col=source_col,
-                target_col=target_col,
-                require_dag=require_dag,
-                include_self=include_self,
-                nodes=nodes,
-            )
-    except Exception:
-        pass
+    if _is_dataframe(graph):
+        return transitive_closure_links_df(
+            graph,
+            source_col=source_col,
+            target_col=target_col,
+            require_dag=require_dag,
+            include_self=include_self,
+            nodes=nodes,
+        )
 
     return _transitive_closure_adjacency(
         graph, require_dag=require_dag, include_self=include_self
@@ -2383,9 +2488,6 @@ def _chord_features(chord_id, voicing: Tuple[int, ...], id_col: str) -> Dict[str
     pcs = sorted({p % 12 for p in voicing})
     n_notes = len(voicing)
 
-    # Interval vector: count each interval class (1-6) in the pc-set
-    interval_vector = _compute_interval_vector(pcs)
-
     return {
         id_col: chord_id,
         "voicing": voicing,
@@ -2393,19 +2495,13 @@ def _chord_features(chord_id, voicing: Tuple[int, ...], id_col: str) -> Dict[str
         "span": max(voicing) - min(voicing) if n_notes > 1 else 0,
         "pitch_classes": pcs,
         "n_pcs": len(pcs),
-        "interval_vector": interval_vector,
+        # The count of each interval class (1-6) in the pc-set
+        "interval_vector": list(interval_vector(pcs)),
     }
 
 
-def _compute_interval_vector(pcs: List[int]) -> List[int]:
-    """
-    Compute the interval vector for a pitch-class set.
-
-    The interval vector counts occurrences of each interval class (1-6).
-    """
-    return [
-        sum(1 for x in pcs for y in pcs if 0 < (y - x) % 12 == ic) for ic in range(1, 7)
-    ]
+# Links that hold both ways, so that any two linked chords are a cycle
+_SYMMETRIC_LINK_KINDS = frozenset({"shared", "voiceleading", "codiatonic"})
 
 
 def compute_links(
@@ -2439,6 +2535,10 @@ def compute_links(
                 min_shared_pcs and max_vl_distance
         min_shared_pcs: threshold for 'shared' links
         max_vl_distance: max distance for 'voiceleading' links
+        reduce_transitive: drop the links that a chain of others implies. For links
+            that have a direction ('subset', 'subset_kh' or a callable); with the
+            other kinds, which hold both ways, it raises a ValueError. So it does for
+            'subset' when two voicings have the same pitch classes.
         warning_threshold: threshold for warning about large computations
 
     Returns:
@@ -2453,6 +2553,12 @@ def compute_links(
     >>> len(links[0]) >= 1  # first chord should link to others
     True
     """
+    if reduce_transitive and isinstance(kind, str) and kind in _SYMMETRIC_LINK_KINDS:
+        raise ValueError(
+            f"reduce_transitive needs links with a direction, such as 'subset': "
+            f"{kind!r} links hold both ways"
+        )
+
     # Normalize to list of dicts
     if hasattr(chord_table, "to_dict"):
         rows = chord_table.to_dict("records")
@@ -2484,7 +2590,14 @@ def compute_links(
     ]
 
     if reduce_transitive:
-        adjacency_idx = transitive_reduction_links(adjacency_idx, require_dag=True)
+        try:
+            adjacency_idx = transitive_reduction_links(adjacency_idx, require_dag=True)
+        except ValueError as e:
+            raise ValueError(
+                "reduce_transitive needs links that never lead back to the same chord. "
+                "With 'subset' links, two voicings with the same pitch classes do, as "
+                "each is a subset of the other: keep one of them in the table."
+            ) from e
 
     return [[ids[j] for j in js] for js in adjacency_idx]
 

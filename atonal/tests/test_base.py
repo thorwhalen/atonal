@@ -5,6 +5,7 @@ Note: Tests use small inputs to ensure efficiency.
 """
 
 import sys
+from itertools import combinations
 from pathlib import Path
 
 # Add parent directory to path to allow direct import of atonal
@@ -27,9 +28,11 @@ from atonal.base import (
     build_t_equivalence_links_df,
     _generate_ids,
     _chord_features,
-    _compute_interval_vector,
-    transitive_reduction_links,
+    interval_vector,
     transitive_closure_links,
+    transitive_reduction_links,
+    validate_prime_forms,
+    z_correspondent_prime_form,
 )
 
 
@@ -123,7 +126,7 @@ def test_interval_vector():
     """Test interval vector computation."""
     # Major triad: C E G (0, 4, 7)
     pcs = [0, 4, 7]
-    iv = _compute_interval_vector(pcs)
+    iv = interval_vector(pcs)
     assert len(iv) == 6
     assert all(isinstance(x, int) for x in iv)
 
@@ -613,3 +616,107 @@ if __name__ == "__main__":
     print("✓ Compute links (voiceleading) works")
 
     print("\n✅ All basic tests passed!")
+
+
+# ---------------------------------------------------------------------------
+# Set classes against the published list
+# ---------------------------------------------------------------------------
+
+# Allen Forte, The Structure of Atonal Music (Yale University Press, 1973), Appendix 1,
+# as in https://en.wikipedia.org/wiki/List_of_set_classes, with the partner of each.
+HEXACHORDS_Z36_TO_Z50 = {
+    "6-Z36": ((0, 1, 2, 3, 4, 7), "6-Z3"),
+    "6-Z37": ((0, 1, 2, 3, 4, 8), "6-Z4"),
+    "6-Z38": ((0, 1, 2, 3, 7, 8), "6-Z6"),
+    "6-Z39": ((0, 2, 3, 4, 5, 8), "6-Z10"),
+    "6-Z40": ((0, 1, 2, 3, 5, 8), "6-Z11"),
+    "6-Z41": ((0, 1, 2, 3, 6, 8), "6-Z12"),
+    "6-Z42": ((0, 1, 2, 3, 6, 9), "6-Z13"),
+    "6-Z43": ((0, 1, 2, 5, 6, 8), "6-Z17"),
+    "6-Z44": ((0, 1, 2, 5, 6, 9), "6-Z19"),
+    "6-Z45": ((0, 2, 3, 4, 6, 9), "6-Z23"),
+    "6-Z46": ((0, 1, 2, 4, 6, 9), "6-Z24"),
+    "6-Z47": ((0, 1, 2, 4, 7, 9), "6-Z25"),
+    "6-Z48": ((0, 1, 2, 5, 7, 9), "6-Z26"),
+    "6-Z49": ((0, 1, 3, 4, 7, 9), "6-Z28"),
+    "6-Z50": ((0, 1, 4, 6, 7, 9), "6-Z29"),
+}
+
+
+@pytest.mark.parametrize("name", HEXACHORDS_Z36_TO_Z50)
+def test_hexachords_z36_to_z50(name):
+    pcs, partner = HEXACHORDS_Z36_TO_Z50[name]
+    assert prime_form(pcs) == pcs
+    assert forte_name(pcs) == name
+    assert forte_name([(5 - pc) % 12 for pc in pcs]) == name
+    partner_pcs = z_correspondent_prime_form(pcs)
+    assert forte_name(partner_pcs) == partner
+    assert interval_vector(partner_pcs) == interval_vector(pcs)
+    assert z_correspondent_prime_form(partner_pcs) == pcs
+
+
+def test_every_set_of_3_to_9_notes_has_a_forte_name():
+    names = {
+        forte_name(pcs)
+        for size in range(3, 10)
+        for pcs in combinations(range(12), size)
+    }
+    assert None not in names
+    assert len(names) == 208
+
+
+def test_validate_prime_forms_compares_with_the_published_list(monkeypatch):
+    from atonal import base
+
+    assert validate_prime_forms() is None
+
+    # A prime form that leaves the inversion out is wrong for the major triads
+    monkeypatch.setattr(base, "prime_form", base.transposition_prime_form)
+    wrong = validate_prime_forms()
+    major = wrong[wrong["input"] == (0, 4, 7)].iloc[0]
+    assert major["forte_name"] == "3-11"
+    assert major["computed"] == (0, 4, 7)
+    assert major["expected"] == (0, 3, 7)
+
+
+def test_validate_prime_forms_checks_the_column_of_a_table():
+    pd = pytest.importorskip("pandas")
+    table = pd.DataFrame({"pcset": [(0, 4, 7)], "prime_form": [(0, 3, 7)]})
+    assert validate_prime_forms(table) is None
+    table["prime_form"] = [(0, 4, 7)]
+    assert len(validate_prime_forms(table)) == 1
+
+
+# ---------------------------------------------------------------------------
+# Chord features and links
+# ---------------------------------------------------------------------------
+
+
+def test_chord_table_counts_a_tritone_once():
+    diminished_seventh = _chord_features(0, (0, 3, 6, 9), "id_")
+    assert diminished_seventh["interval_vector"] == [0, 0, 4, 0, 0, 2]
+
+
+@pytest.mark.parametrize("func", [transitive_reduction_links, transitive_closure_links])
+def test_a_cyclic_edge_table_is_refused_as_cyclic(func):
+    pd = pytest.importorskip("pandas")
+    links = pd.DataFrame({"source": ["a", "b"], "target": ["b", "a"]})
+    with pytest.raises(ValueError, match="cycles"):
+        func(links)
+    with pytest.raises(KeyError, match="nope"):
+        func(links, source_col="nope")
+
+
+@pytest.mark.parametrize("kind", ["shared", "voiceleading", "codiatonic"])
+def test_reduce_transitive_is_refused_for_links_that_hold_both_ways(kind):
+    rows = [{"id_": i, "voicing": v} for i, v in enumerate([(0, 4, 7), (0, 4, 9)])]
+    assert compute_links(rows, kind=kind) == [[1], [0]]
+    with pytest.raises(ValueError, match=f"direction.*{kind}"):
+        compute_links(rows, kind=kind, reduce_transitive=True)
+
+
+def test_reduce_transitive_says_why_two_voicings_of_a_chord_are_refused():
+    rows = [{"id_": i, "voicing": v} for i, v in enumerate([(0, 4, 7), (0, 7, 16)])]
+    assert compute_links(rows, kind="subset") == [[1], [0]]
+    with pytest.raises(ValueError, match="same pitch classes"):
+        compute_links(rows, kind="subset", reduce_transitive=True)
