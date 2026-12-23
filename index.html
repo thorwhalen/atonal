@@ -1,184 +1,504 @@
-
-
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="./">
+<html lang="en" data-accent-color="indigo" data-content_root="./">
 <head>
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Welcome to atonal’s documentation! &mdash; atonal 0.0.7 documentation</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>atonal</title><link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="next" title="API reference" href="api.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"auto");
+  </script><link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d88b86f9" />
+    <link rel="stylesheet" type="text/css" href="_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link media="print" rel="stylesheet" type="text/css" href="_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="atonal"/>
+    <meta name="twitter:card" content="summary"/>
   
-      <script src="_static/jquery.js?v=5d32c60e"></script>
-      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=bbaf98b3"></script>
-      <script src="_static/doctools.js?v=fd6eb6e6"></script>
-      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
-      <script src="_static/toggleprompt.js?v=d7ede5d2"></script>
-      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
-      <script src="_static/copybutton.js?v=f281be69"></script>
-    <script src="_static/js/theme.js"></script>
-    <link rel="index" title="Index" href="genindex.html" />
-    <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="atonal" href="module_docs/atonal.html" /> 
+<link rel="alternate" type="text/markdown" href="index.html.md">
+<link rel="describedby" href="llms.txt" type="text/markdown">
 </head>
-
-<body class="wy-body-for-nav"> 
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
-      <div class="wy-side-scroll">
-        <div class="wy-side-nav-search" >
-
-          
-          
-          <a href="#" class="icon icon-home">
-            atonal
-          </a>
-<div role="search">
-  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
-    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
-    <input type="hidden" name="check_keywords" value="yes" />
-    <input type="hidden" name="area" value="default" />
-  </form>
-</div>
-        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="module_docs/atonal.html">atonal</a></li>
-<li class="toctree-l1"><a class="reference internal" href="module_docs/atonal/base.html">atonal.base</a></li>
-<li class="toctree-l1"><a class="reference internal" href="module_docs/atonal/tests/test_base.html">atonal.tests.test_base</a></li>
-</ul>
-
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="#">
+      
+      
+      <strong>atonal</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/thorwhalen/atonal" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
         </div>
-      </div>
-    </nav>
-
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="#">atonal</a>
-      </nav>
-
-      <div class="wy-nav-content">
-        <div class="rst-content">
-          <div role="navigation" aria-label="Page navigation">
-  <ul class="wy-breadcrumbs">
-      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Welcome to atonal’s documentation!</li>
-      <li class="wy-breadcrumbs-aside">
-            <a href="_sources/index.rst.txt" rel="nofollow"> View page source</a>
-      </li>
-  </ul>
-  <hr/>
+      </button>
+    </div>
+  </div>
 </div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-           <div itemprop="articleBody">
-             
-  <section id="welcome-to-atonal-s-documentation">
-<h1>Welcome to atonal’s documentation!<a class="headerlink" href="#welcome-to-atonal-s-documentation" title="Link to this heading"></a></h1>
-<div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="module_docs/atonal.html">atonal</a></li>
-<li class="toctree-l1"><a class="reference internal" href="module_docs/atonal/base.html">atonal.base</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#conventions">Conventions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#differences-from-pctheory">Differences from pctheory</a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#validation">Validation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.all_pc_combinations"><code class="docutils literal notranslate"><span class="pre">all_pc_combinations()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.best_normal_order"><code class="docutils literal notranslate"><span class="pre">best_normal_order()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.build_complement_links_df"><code class="docutils literal notranslate"><span class="pre">build_complement_links_df()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.build_graph"><code class="docutils literal notranslate"><span class="pre">build_graph()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.build_immediate_subset_links_df"><code class="docutils literal notranslate"><span class="pre">build_immediate_subset_links_df()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.build_k_kh_links_df"><code class="docutils literal notranslate"><span class="pre">build_k_kh_links_df()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.build_pcset_nodes_df"><code class="docutils literal notranslate"><span class="pre">build_pcset_nodes_df()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.build_rp_similarity_links_df"><code class="docutils literal notranslate"><span class="pre">build_rp_similarity_links_df()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.build_t_equivalence_links_df"><code class="docutils literal notranslate"><span class="pre">build_t_equivalence_links_df()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.build_ti_equivalence_links_df"><code class="docutils literal notranslate"><span class="pre">build_ti_equivalence_links_df()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.build_z_relation_links_df"><code class="docutils literal notranslate"><span class="pre">build_z_relation_links_df()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.chord_table"><code class="docutils literal notranslate"><span class="pre">chord_table()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.combinatorial_property_hexachord"><code class="docutils literal notranslate"><span class="pre">combinatorial_property_hexachord()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.compute_links"><code class="docutils literal notranslate"><span class="pre">compute_links()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.contains_abstract_subset"><code class="docutils literal notranslate"><span class="pre">contains_abstract_subset()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.distinct_inversions"><code class="docutils literal notranslate"><span class="pre">distinct_inversions()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.distinct_transpositions"><code class="docutils literal notranslate"><span class="pre">distinct_transpositions()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.expand_with_duplicates"><code class="docutils literal notranslate"><span class="pre">expand_with_duplicates()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.forte_name"><code class="docutils literal notranslate"><span class="pre">forte_name()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.generate_default_voicing_space"><code class="docutils literal notranslate"><span class="pre">generate_default_voicing_space()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.generate_graph_default"><code class="docutils literal notranslate"><span class="pre">generate_graph_default()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.get_k_complex_size"><code class="docutils literal notranslate"><span class="pre">get_k_complex_size()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.int_to_pcset"><code class="docutils literal notranslate"><span class="pre">int_to_pcset()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.interval_stack_voicings"><code class="docutils literal notranslate"><span class="pre">interval_stack_voicings()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.interval_vector"><code class="docutils literal notranslate"><span class="pre">interval_vector()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.invert"><code class="docutils literal notranslate"><span class="pre">invert()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.is_codiatonic"><code class="docutils literal notranslate"><span class="pre">is_codiatonic()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.is_subset_pcs"><code class="docutils literal notranslate"><span class="pre">is_subset_pcs()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.is_transpositionally_symmetric"><code class="docutils literal notranslate"><span class="pre">is_transpositionally_symmetric()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.kh_complex_size"><code class="docutils literal notranslate"><span class="pre">kh_complex_size()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.max_invariance_degrees"><code class="docutils literal notranslate"><span class="pre">max_invariance_degrees()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.multiply"><code class="docutils literal notranslate"><span class="pre">multiply()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.pc_combinations"><code class="docutils literal notranslate"><span class="pre">pc_combinations()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.pc_set_convert"><code class="docutils literal notranslate"><span class="pre">pc_set_convert()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.pcset_node_row"><code class="docutils literal notranslate"><span class="pre">pcset_node_row()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.pcset_to_int"><code class="docutils literal notranslate"><span class="pre">pcset_to_int()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.prime_form"><code class="docutils literal notranslate"><span class="pre">prime_form()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.shared_pcs"><code class="docutils literal notranslate"><span class="pre">shared_pcs()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.transitive_closure_links"><code class="docutils literal notranslate"><span class="pre">transitive_closure_links()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.transitive_closure_links_df"><code class="docutils literal notranslate"><span class="pre">transitive_closure_links_df()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.transitive_reduction_links"><code class="docutils literal notranslate"><span class="pre">transitive_reduction_links()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.transitive_reduction_links_df"><code class="docutils literal notranslate"><span class="pre">transitive_reduction_links_df()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.transpose"><code class="docutils literal notranslate"><span class="pre">transpose()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.transposition_prime_form"><code class="docutils literal notranslate"><span class="pre">transposition_prime_form()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.validate_prime_forms"><code class="docutils literal notranslate"><span class="pre">validate_prime_forms()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.voice_leading_distance"><code class="docutils literal notranslate"><span class="pre">voice_leading_distance()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module_docs/atonal/base.html#atonal.base.z_correspondent_prime_form"><code class="docutils literal notranslate"><span class="pre">z_correspondent_prime_form()</span></code></a></li>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="_autosummary/atonal.html">atonal</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="_autosummary/atonal.base.html">atonal.base</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="module_docs/atonal/tests/test_base.html">atonal.tests.test_base</a></li>
 </ul>
-</div>
-</section>
-<section id="indices-and-tables">
-<h1>Indices and tables<a class="headerlink" href="#indices-and-tables" title="Link to this heading"></a></h1>
-<ul class="simple">
-<li><p><a class="reference internal" href="genindex.html"><span class="std std-ref">Index</span></a></p></li>
-<li><p><a class="reference internal" href="py-modindex.html"><span class="std std-ref">Module Index</span></a></p></li>
-<li><p><a class="reference internal" href="search.html"><span class="std std-ref">Search Page</span></a></p></li>
+</li>
 </ul>
-<p>Release: 0.0.7</p>
-<p>Last change: Jul 24, 2026</p>
-</section>
 
-
-           </div>
-          </div>
-          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="module_docs/atonal.html" class="btn btn-neutral float-right" title="atonal" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
-    </div>
-
-  <hr/>
-
-  <div role="contentinfo">
-    <p></p>
-  </div>
-
-  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
-    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
-    provided by <a href="https://readthedocs.org">Read the Docs</a>.
-   
-
-</footer>
         </div>
       </div>
-    </section>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#context-and-goals">1) Context and goals</a></li>
+<li><a class="reference internal" href="#data-in-misc-tables">2) Data in <code class="docutils literal notranslate"><span class="pre">misc/tables</span></code></a><ul>
+<li><a class="reference internal" href="#nodes-table-pitch-class-sets-pitch-class-sets-parquet">2.1 Nodes table: <code class="docutils literal notranslate"><span class="pre">pitch_class_sets/pitch_class_sets.parquet</span></code></a></li>
+<li><a class="reference internal" href="#links-tables-misc-tables-pitch-class-sets-links-parquet">2.2 Links tables: <code class="docutils literal notranslate"><span class="pre">misc/tables/pitch_class_sets/links/*.parquet</span></code></a><ul>
+<li><a class="reference internal" href="#complement-links-parquet"><code class="docutils literal notranslate"><span class="pre">complement_links.parquet</span></code></a></li>
+<li><a class="reference internal" href="#immediate-subset-links-parquet"><code class="docutils literal notranslate"><span class="pre">immediate_subset_links.parquet</span></code></a></li>
+<li><a class="reference internal" href="#ti-equiv-links-parquet"><code class="docutils literal notranslate"><span class="pre">ti_equiv_links.parquet</span></code></a></li>
+<li><a class="reference internal" href="#z-relation-links-parquet"><code class="docutils literal notranslate"><span class="pre">z_relation_links.parquet</span></code></a></li>
+<li><a class="reference internal" href="#rp-triads-parquet-and-rp-tetrads-parquet"><code class="docutils literal notranslate"><span class="pre">rp_triads.parquet</span></code> and <code class="docutils literal notranslate"><span class="pre">rp_tetrads.parquet</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#main-functions-used-to-build-the-data">3) Main functions used to build the data</a><ul>
+<li><a class="reference internal" href="#development-note">Development note</a></li>
+</ul>
+</li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="#"><span itemprop="name">atonal</span></a>
+        <meta itemprop="position" content="1" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
   </div>
-  <script>
-      jQuery(function () {
-          SphinxRtdTheme.Navigation.enable(true);
-      });
-  </script> 
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue dark-code" role="main">
+          <!-- generated by epythet -->
+<section id="atonal">
+<h1>atonal<a class="headerlink" href="#atonal" title="Link to this heading">#</a></h1>
+<p>Tools for mathematical analysis of 12‑tone musical structures.</p>
+<section id="context-and-goals">
+<h2>1) Context and goals<a class="headerlink" href="#context-and-goals" title="Link to this heading">#</a></h2>
+<p>This package focuses on <strong>pitch‑class set theory</strong> (Forte-style set classes and
+related relationships) as a practical, data-oriented toolkit.</p>
+<p>The core abstraction is a <strong>pitch class</strong>: pitches modulo 12, typically labeled
+<code class="docutils literal notranslate"><span class="pre">0..11</span></code> (0=C, 1=C♯, …, 11=B). A <strong>pitch‑class set</strong> (pc‑set) is an <strong>unordered</strong>
+collection of pitch classes, ignoring octave and enharmonic spelling.</p>
+<p>This is the same abstraction pipeline described in
+<a class="reference external" href="https://github.com/thorwhalen/atonal/blob/main/misc/docs/A%20mathematics%20of%20musical%20harmony.md">A mathematics of musical harmony</a>:</p>
+<ul class="simple">
+<li><p>move from sound → pitch,</p></li>
+<li><p>discretize to 12‑TET,</p></li>
+<li><p>quotient by octave/enharmonic equivalence,</p></li>
+<li><p>study <strong>subsets</strong> of the 12 pitch classes,</p></li>
+<li><p>and then factor by musically meaningful symmetries (especially
+<strong>transposition</strong> $T_n$ and <strong>inversion</strong> $I$).</p></li>
+</ul>
+<p>Under $T/I$ equivalence, many different pc‑sets collapse into a single set class
+represented by a canonical <strong>prime form</strong>. That enables combinatorial analysis
+of harmonic “shapes” independent of key.</p>
+<p><code class="docutils literal notranslate"><span class="pre">atonal</span></code> aims to make these objects and relations easy to compute, and (crucially)
+easy to <em>analyze as data</em>.</p>
+</section>
+<section id="data-in-misc-tables">
+<h2>2) Data in <code class="docutils literal notranslate"><span class="pre">misc/tables</span></code><a class="headerlink" href="#data-in-misc-tables" title="Link to this heading">#</a></h2>
+<p><img alt="Mathematical Analysis tools for 12-tone musical structures" src="https://github.com/user-attachments/assets/e6c82388-d402-4f19-9add-4bdd54e9f544" /></p>
+<p>The folder <code class="docutils literal notranslate"><span class="pre">misc/tables/</span></code> contains precomputed tables (Parquet format) that
+represent:</p>
+<ul class="simple">
+<li><p><strong>Nodes</strong>: every subset of the 12 pitch classes ($2^{12} = 4096$ rows)</p></li>
+<li><p><strong>Links</strong>: several useful relations between those subsets (edge tables)</p></li>
+</ul>
+<p>These tables are generated in <code class="docutils literal notranslate"><span class="pre">misc/making_pitch_class_sets_data.ipynb</span></code> using functions from
+<code class="docutils literal notranslate"><span class="pre">atonal/base.py</span></code>.</p>
+<section id="nodes-table-pitch-class-sets-pitch-class-sets-parquet">
+<h3>2.1 Nodes table: <code class="docutils literal notranslate"><span class="pre">pitch_class_sets/pitch_class_sets.parquet</span></code><a class="headerlink" href="#nodes-table-pitch-class-sets-pitch-class-sets-parquet" title="Link to this heading">#</a></h3>
+<p>This file contains 4096 rows, one for each pitch‑class subset.</p>
+<p>You can load it with pandas:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="n">nodes</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="s2">"misc/tables/pitch_class_sets/pitch_class_sets.parquet"</span><span class="p">)</span>
+</span></pre></div>
+</div>
+<p>Field guide:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">id_</span></code> (int, 0..4095)</p>
+<ul>
+<li><p>A 12‑bit bitmap encoding the set: bit <code class="docutils literal notranslate"><span class="pre">i</span></code> is 1 iff pitch class <code class="docutils literal notranslate"><span class="pre">i</span></code> is present.</p></li>
+<li><p>This is a compact single‑identifier for joins across all link tables.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pcset</span></code> (sequence of ints)</p>
+<ul>
+<li><p>The sorted pitch classes present in the set.</p></li>
+<li><p>Example: <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">4,</span> <span class="pre">7)</span></code> is the C major triad pc‑set.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cardinality</span></code> (int)</p>
+<ul>
+<li><p>The number of pitch classes in the set (size of <code class="docutils literal notranslate"><span class="pre">pcset</span></code>).</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">contains_zero</span></code> (bool)</p>
+<ul>
+<li><p>Convenience feature: whether pitch class 0 is present.</p></li>
+<li><p>Useful because many canonical representatives are transposed to include 0.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">complement_id</span></code> (int)</p>
+<ul>
+<li><p>Bitmap id of the complement set with respect to the 12‑tone universe.</p></li>
+<li><p>Computed as <code class="docutils literal notranslate"><span class="pre">4095</span> <span class="pre">^</span> <span class="pre">id_</span></code>.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">prime_form</span></code> (sequence of ints)</p>
+<ul>
+<li><p>Canonical representative of the set class under $T/I$ equivalence.</p></li>
+<li><p>Computed by comparing best normal order of the set and its inversion,
+transposed to start at 0, then choosing the lexicographically smallest.</p></li>
+<li><p>Example: major/minor triads share prime form <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">3,</span> <span class="pre">7]</span></code>.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">forte_name</span></code> (str or null)</p>
+<ul>
+<li><p>Forte set‑class label for cardinalities 3..9 when defined (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;3-11&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;6-Z29&quot;</span></code>).</p></li>
+<li><p>For 7..9 the name is derived via complement labeling (same suffix).</p></li>
+<li><p>Null outside 3..9.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">is_forte_set</span></code> (bool)</p>
+<ul>
+<li><p>True when the row’s <code class="docutils literal notranslate"><span class="pre">pcset</span></code> is itself a canonical prime‑form representative
+for a Forte-labeled class (i.e. <code class="docutils literal notranslate"><span class="pre">pcset</span> <span class="pre">==</span> <span class="pre">prime_form</span></code> and that prime form
+is in the module’s Forte lookup table).</p></li>
+<li><p>Practically: “one chosen representative per set class” (where available).</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">interval_vector</span></code> (length‑6 sequence of ints)</p>
+<ul>
+<li><p>The interval‑class vector $(ic_1, ic_2, ic_3, ic_4, ic_5, ic_6)$.</p></li>
+<li><p>Each entry counts unordered pitch‑class pairs at that interval class,
+where interval class is the shortest distance mod 12.</p></li>
+<li><p>This is a key invariant for characterizing harmonic color.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">is_t_symmetric</span></code> (bool)</p>
+<ul>
+<li><p>True if the set is invariant under some non‑zero transposition $T_n$.</p></li>
+<li><p>Symmetric sets have fewer than 12 distinct transpositions.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">z_correspondent_prime_form</span></code> (sequence of ints or null)</p>
+<ul>
+<li><p>Prime form of the Z‑correspondent, if any.</p></li>
+<li><p>Z‑related sets share the same <code class="docutils literal notranslate"><span class="pre">interval_vector</span></code> but are not $T/I$ equivalent.</p></li>
+<li><p>Reported only when a correspondent exists in the module’s Forte catalog.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">z_correspondent_forte_name</span></code> (str or null)</p>
+<ul>
+<li><p>Forte label for the Z‑correspondent (when available).</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">n_T</span></code> (int)</p>
+<ul>
+<li><p>Number of distinct transpositions in the set’s $T$ orbit.</p></li>
+<li><p>For symmetric sets this is less than 12.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">n_I</span></code> (int)</p>
+<ul>
+<li><p>Number of distinct inversions in the set’s $I T$ orbit.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">kh_size</span></code> (int)</p>
+<ul>
+<li><p>Size of the set’s Forte <strong>$K_h$ subcomplex</strong> under the operational
+definition used in <code class="docutils literal notranslate"><span class="pre">atonal.base.kh_complex_size()</span></code>.</p></li>
+<li><p>Intuition: counts how many sets are linked to the nexus set by reciprocal
+inclusion relations involving both the set and its complement.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hexachord_combinatorial</span></code> (str or null)</p>
+<ul>
+<li><p>Combinatoriality label for hexachords (cardinality 6):</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;a&quot;</span></code>: all‑combinatorial (both T and I combinatorial)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;p&quot;</span></code>: prime combinatorial (T combinatorial only)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;i&quot;</span></code>: inversion combinatorial (I combinatorial only)</p></li>
+</ul>
+</li>
+<li><p>Null for non‑hexachords.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_T_invariance</span></code> (int) and <code class="docutils literal notranslate"><span class="pre">max_T_invariance_n</span></code> (int)</p>
+<ul>
+<li><p>Over all non‑trivial transpositions $T_n$ (n=1..11),
+<code class="docutils literal notranslate"><span class="pre">max_T_invariance</span></code> is the maximum number of pitch classes left invariant
+under the best such $T_n$; <code class="docutils literal notranslate"><span class="pre">_n</span></code> stores the argmax.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_I_invariance</span></code> (int) and <code class="docutils literal notranslate"><span class="pre">max_I_invariance_n</span></code> (int)</p>
+<ul>
+<li><p>Analogous invariance count for inversion‑transpositions $I T_n$ (n=0..11).</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">best_normal_order</span></code> (sequence of ints)</p>
+<ul>
+<li><p>Forte “packed” normal order: a most‑compact cyclic ordering of the set.</p></li>
+<li><p>This is the canonical pre‑prime template used before transposing to 0.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">label</span></code> (str)</p>
+<ul>
+<li><p>A human-friendly label for plotting/inspection.</p></li>
+<li><p>Typically includes <code class="docutils literal notranslate"><span class="pre">forte_name</span></code> when present and the concrete <code class="docutils literal notranslate"><span class="pre">pcset</span></code>.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="links-tables-misc-tables-pitch-class-sets-links-parquet">
+<h3>2.2 Links tables: <code class="docutils literal notranslate"><span class="pre">misc/tables/pitch_class_sets/links/*.parquet</span></code><a class="headerlink" href="#links-tables-misc-tables-pitch-class-sets-links-parquet" title="Link to this heading">#</a></h3>
+<p>These Parquet files are edge tables that relate nodes by <code class="docutils literal notranslate"><span class="pre">id_</span></code>.</p>
+<p>Load example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="n">nodes</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="s2">"misc/tables/pitch_class_sets/pitch_class_sets.parquet"</span><span class="p">)</span>
+</span><span data-line="4"><span class="n">links</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span>
+</span><span data-line="5">    <span class="s2">"misc/tables/pitch_class_sets/links/immediate_subset_links.parquet"</span>
+</span><span data-line="6"><span class="p">)</span>
+</span><span data-line="7">
+</span><span data-line="8"><span class="n">edges</span> <span class="o">=</span> <span class="n">links</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
+</span><span data-line="9">    <span class="n">nodes</span><span class="o">.</span><span class="n">add_prefix</span><span class="p">(</span><span class="s2">"src_"</span><span class="p">),</span> <span class="n">left_on</span><span class="o">=</span><span class="s2">"source"</span><span class="p">,</span> <span class="n">right_on</span><span class="o">=</span><span class="s2">"src_id_"</span>
+</span><span data-line="10"><span class="p">)</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">nodes</span><span class="o">.</span><span class="n">add_prefix</span><span class="p">(</span><span class="s2">"tgt_"</span><span class="p">),</span> <span class="n">left_on</span><span class="o">=</span><span class="s2">"target"</span><span class="p">,</span> <span class="n">right_on</span><span class="o">=</span><span class="s2">"tgt_id_"</span><span class="p">)</span>
+</span></pre></div>
+</div>
+<p>Link tables and meanings:</p>
+<section id="complement-links-parquet">
+<h4><code class="docutils literal notranslate"><span class="pre">complement_links.parquet</span></code><a class="headerlink" href="#complement-links-parquet" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p>Columns: <code class="docutils literal notranslate"><span class="pre">source</span></code>, <code class="docutils literal notranslate"><span class="pre">target</span></code></p></li>
+<li><p>Meaning: pairs each set with its 12‑tone complement.</p></li>
+<li><p>Construction: <code class="docutils literal notranslate"><span class="pre">target</span> <span class="pre">=</span> <span class="pre">4095</span> <span class="pre">^</span> <span class="pre">source</span></code>.</p></li>
+<li><p>Notes:</p>
+<ul>
+<li><p>Stored once per undirected pair (2048 edges).</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="immediate-subset-links-parquet">
+<h4><code class="docutils literal notranslate"><span class="pre">immediate_subset_links.parquet</span></code><a class="headerlink" href="#immediate-subset-links-parquet" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p>Columns: <code class="docutils literal notranslate"><span class="pre">source</span></code>, <code class="docutils literal notranslate"><span class="pre">target</span></code></p></li>
+<li><p>Meaning: Hasse diagram edges of the subset lattice.</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> is obtained by adding exactly one pitch class to <code class="docutils literal notranslate"><span class="pre">source</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cardinality(target)</span> <span class="pre">=</span> <span class="pre">cardinality(source)</span> <span class="pre">+</span> <span class="pre">1</span></code>.</p></li>
+</ul>
+</li>
+<li><p>Musical intuition: moving by one pitch class is the smallest possible change
+in “pitch material” at the pc‑set level.</p></li>
+</ul>
+</section>
+<section id="ti-equiv-links-parquet">
+<h4><code class="docutils literal notranslate"><span class="pre">ti_equiv_links.parquet</span></code><a class="headerlink" href="#ti-equiv-links-parquet" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p>Columns: <code class="docutils literal notranslate"><span class="pre">source</span></code>, <code class="docutils literal notranslate"><span class="pre">target</span></code></p></li>
+<li><p>Meaning: connects pc‑sets that belong to the same $T/I$ set class
+(i.e. share <code class="docutils literal notranslate"><span class="pre">prime_form</span></code>).</p></li>
+<li><p>Notes:</p>
+<ul>
+<li><p>This is an undirected, all‑pairs‑within‑class expansion.</p></li>
+<li><p>Use it to move between different transpositions/inversions of the “same”
+harmonic shape.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="z-relation-links-parquet">
+<h4><code class="docutils literal notranslate"><span class="pre">z_relation_links.parquet</span></code><a class="headerlink" href="#z-relation-links-parquet" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p>Columns: <code class="docutils literal notranslate"><span class="pre">source</span></code>, <code class="docutils literal notranslate"><span class="pre">target</span></code>, <code class="docutils literal notranslate"><span class="pre">interval_vector</span></code>, <code class="docutils literal notranslate"><span class="pre">prime_form_a</span></code>, <code class="docutils literal notranslate"><span class="pre">prime_form_b</span></code></p></li>
+<li><p>Meaning: connects sets that share the same <code class="docutils literal notranslate"><span class="pre">interval_vector</span></code> but have different
+<code class="docutils literal notranslate"><span class="pre">prime_form</span></code> (i.e. are not $T/I$ equivalent).</p></li>
+<li><p>Notes:</p>
+<ul>
+<li><p>If you want the classical Forte Z‑relations, you will typically filter this
+table to cardinalities 3..9 and/or to rows where <code class="docutils literal notranslate"><span class="pre">forte_name</span></code> is non‑null.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="rp-triads-parquet-and-rp-tetrads-parquet">
+<h4><code class="docutils literal notranslate"><span class="pre">rp_triads.parquet</span></code> and <code class="docutils literal notranslate"><span class="pre">rp_tetrads.parquet</span></code><a class="headerlink" href="#rp-triads-parquet-and-rp-tetrads-parquet" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p>Columns: <code class="docutils literal notranslate"><span class="pre">source</span></code>, <code class="docutils literal notranslate"><span class="pre">target</span></code>, <code class="docutils literal notranslate"><span class="pre">max_common</span></code></p></li>
+<li><p>Meaning: Forte <strong>$R_p$ similarity</strong> relation, computed within a fixed
+cardinality.</p>
+<ul>
+<li><p>Two sets of size $n$ are $R_p$‑similar when, under some $T_n$ or $I T_n$,
+they share exactly $n-1$ pitch classes.</p></li>
+<li><p>For <code class="docutils literal notranslate"><span class="pre">rp_triads</span></code>, <code class="docutils literal notranslate"><span class="pre">max_common</span></code> is 2.</p></li>
+<li><p>For <code class="docutils literal notranslate"><span class="pre">rp_tetrads</span></code>, <code class="docutils literal notranslate"><span class="pre">max_common</span></code> is 3.</p></li>
+</ul>
+</li>
+<li><p>Musical intuition: “closest neighbors” within a fixed chord size, allowing
+transposition/inversion.</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="main-functions-used-to-build-the-data">
+<h2>3) Main functions used to build the data<a class="headerlink" href="#main-functions-used-to-build-the-data" title="Link to this heading">#</a></h2>
+<p>The tables above are built in <code class="docutils literal notranslate"><span class="pre">misc/making_pitch_class_sets_data.ipynb</span></code> using these functions
+from <code class="docutils literal notranslate"><span class="pre">atonal/base.py</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">build_pcset_nodes_df()</span></code></p>
+<ul>
+<li><p>Generates the 4096‑row nodes table, computing prime forms, interval vectors,
+invariances, $K_h$ sizes, and labels.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">build_immediate_subset_links_df()</span></code></p>
+<ul>
+<li><p>Generates the subset lattice edges (add one pitch class).</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">build_complement_links_df()</span></code></p>
+<ul>
+<li><p>Generates complement pairs.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">build_ti_equivalence_links_df(nodes_df)</span></code></p>
+<ul>
+<li><p>Connects sets with the same <code class="docutils literal notranslate"><span class="pre">prime_form</span></code> (same $T/I$ class).</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">build_z_relation_links_df(nodes_df)</span></code></p>
+<ul>
+<li><p>Connects sets with the same <code class="docutils literal notranslate"><span class="pre">interval_vector</span></code> but different <code class="docutils literal notranslate"><span class="pre">prime_form</span></code>.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">build_rp_similarity_links_df(nodes_df,</span> <span class="pre">cardinality=3|4)</span></code></p>
+<ul>
+<li><p>Generates $R_p$ similarity graphs for triads/tetrads.</p></li>
+</ul>
+</li>
+</ul>
+<p>Core primitives used in these builders (also useful directly):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">int_to_pcset()</span></code> / <code class="docutils literal notranslate"><span class="pre">pcset_to_int()</span></code> for conversion between bitmap ids and
+explicit pc‑sets.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">prime_form()</span></code>, <code class="docutils literal notranslate"><span class="pre">best_normal_order()</span></code>, <code class="docutils literal notranslate"><span class="pre">interval_vector()</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">forte_name()</span></code> and <code class="docutils literal notranslate"><span class="pre">z_correspondent_prime_form()</span></code>.</p></li>
+</ul>
+<hr class="docutils" />
+<section id="development-note">
+<h3>Development note<a class="headerlink" href="#development-note" title="Link to this heading">#</a></h3>
+<p>The precomputed tables in <code class="docutils literal notranslate"><span class="pre">misc/tables/</span></code> are meant to be usable as-is for
+analysis and graph workflows; the builders are provided so you can regenerate
+or extend the data with your own fields/relations.</p>
+<p class="epythet-aggregates">This documentation as a single file: <a href="atonal.md">atonal.md</a> (Markdown, for agents).</p>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+</section>
 
-</body>
+<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-23 21:11 UTC from <a href="https://github.com/thorwhalen/atonal/commit/0d26fb245bbf84156781c332a07dd8e4416c8e7b">0d26fb2</a> (main) · atonal 0.0.9 · <a href="about-this-build.html">about this build</a></p>
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-next">
+    <a href="api.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">API reference</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright">
+  <p>
+    Made with
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/thorwhalen/atonal" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="_static/documentation_options.js?v=f7cdbf68"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=fd10adb8"></script>
+      <script src="_static/shibuya.js?v=50760d75"></script></body>
 </html>

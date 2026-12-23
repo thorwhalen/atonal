@@ -1,0 +1,12 @@
+# atonal
+
+> Tools for atonal theory -- pitch class sets, forte numbers etc.
+
+## Pages in this subsection
+
+- [atonal](atonal.html.md): atonal — utilities for atonal / pitch-class-set music theory.
+- [atonal.base](atonal.base.html.md): A comprehensive module for pitch-class set theory and chord voicing analysis.
+
+## Optional
+
+- [Top-level llms.txt](../llms.txt): Complete documentation index.

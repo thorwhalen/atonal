@@ -1,0 +1,13 @@
+﻿atonal
+======
+
+.. automodule:: atonal
+
+   
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree:
+   :recursive:
+
+   base

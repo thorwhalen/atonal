@@ -1,0 +1,19 @@
+# atonal
+
+> Tools for atonal theory -- pitch class sets, forte numbers etc.
+
+## Pages
+
+- [atonal](index.html.md): Tools for mathematical analysis of 12‑tone musical structures.
+- [API reference](api.html.md): | atonal | atonal — utilities for atonal / pitch-class-set music theory. |
+- [atonal](_autosummary/atonal.html.md): atonal — utilities for atonal / pitch-class-set music theory.
+- [atonal.base](_autosummary/atonal.base.html.md): A comprehensive module for pitch-class set theory and chord voicing analysis.
+- [About this build](about-this-build.html.md): This documentation was built on 2026-12-23 21:11 UTC from commit 0d26fb2 on branch main, for atonal ...
+
+## Optional
+
+- [atonal.md](atonal.md): Complete documentation in a single file.
+
+## Build
+
+- [build_info.json](build_info.json): build provenance (commit, version, tool versions, whether the docs match the package)

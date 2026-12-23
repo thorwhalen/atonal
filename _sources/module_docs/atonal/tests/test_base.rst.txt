@@ -1,4 +1,0 @@
-atonal.tests.test_base
-======================
-.. automodule:: atonal.tests.test_base
-   :members:

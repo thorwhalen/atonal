@@ -1,0 +1,58 @@
+atonal.base
+===========
+
+.. automodule:: atonal.base
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      all_pc_combinations
+      best_normal_order
+      build_complement_links_df
+      build_graph
+      build_immediate_subset_links_df
+      build_k_kh_links_df
+      build_pcset_nodes_df
+      build_rp_similarity_links_df
+      build_t_equivalence_links_df
+      build_ti_equivalence_links_df
+      build_z_relation_links_df
+      chord_table
+      combinatorial_property_hexachord
+      compute_links
+      contains_abstract_subset
+      distinct_inversions
+      distinct_transpositions
+      expand_with_duplicates
+      forte_name
+      generate_default_voicing_space
+      generate_graph_default
+      get_k_complex_size
+      int_to_pcset
+      interval_stack_voicings
+      interval_vector
+      invert
+      is_codiatonic
+      is_subset_pcs
+      is_transpositionally_symmetric
+      kh_complex_size
+      max_invariance_degrees
+      multiply
+      pc_combinations
+      pc_set_convert
+      pcset_node_row
+      pcset_to_int
+      prime_form
+      shared_pcs
+      transitive_closure_links
+      transitive_closure_links_df
+      transitive_reduction_links
+      transitive_reduction_links_df
+      transpose
+      transposition_prime_form
+      validate_prime_forms
+      voice_leading_distance
+      z_correspondent_prime_form
+   

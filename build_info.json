@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "built_at": "2026-12-23T21:11:47Z",
+  "package": {
+    "name": "atonal",
+    "version": "0.0.9",
+    "display_name": "atonal",
+    "source": "pyproject.toml"
+  },
+  "git": {
+    "available": true,
+    "commit": "0d26fb245bbf84156781c332a07dd8e4416c8e7b",
+    "short_commit": "0d26fb2",
+    "branch": "main",
+    "tags": [
+      "0.0.9"
+    ],
+    "dirty": false,
+    "remote_url": "https://github.com/thorwhalen/atonal",
+    "commit_url": "https://github.com/thorwhalen/atonal/commit/0d26fb245bbf84156781c332a07dd8e4416c8e7b",
+    "error": null
+  },
+  "ci": {
+    "provider": "github",
+    "repository": "thorwhalen/atonal",
+    "sha": "eb8c14a294e1f0928b6feef8d9ff8d1b927b9826",
+    "sha_in_history": true,
+    "ref": "refs/heads/main",
+    "ref_name": "main",
+    "run_id": "51438695501",
+    "run_url": "https://github.com/thorwhalen/atonal/actions/runs/51438695501",
+    "server_url": "https://github.com"
+  },
+  "tools": {
+    "epythet": "0.2.32",
+    "sphinx": "9.1.1",
+    "docutils": "0.22.4",
+    "python": "3.12.16"
+  },
+  "config": {
+    "theme": "auto",
+    "html_theme": "shibuya",
+    "accent": "#3353a0",
+    "mode": "auto",
+    "api_generator": "autosummary",
+    "ignore": [
+      "tests/",
+      "scrap/",
+      "examples/"
+    ],
+    "agent_outputs": true,
+    "aggregates": [
+      "md"
+    ],
+    "ai_artifacts": true,
+    "provenance": true,
+    "docs_dir": "docsrc"
+  },
+  "site": {
+    "modules_documented": 2,
+    "objects_documented": 47
+  },
+  "pypi": {
+    "checked": true,
+    "latest": "0.0.9",
+    "relation": "same",
+    "error": null
+  },
+  "reproduce": "git clone https://github.com/thorwhalen/atonal && cd atonal\ngit checkout 0d26fb245bbf84156781c332a07dd8e4416c8e7b\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "warnings": [],
+  "alignment": {
+    "aligned": true,
+    "notes": []
+  }
+}
