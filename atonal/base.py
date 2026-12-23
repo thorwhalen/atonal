@@ -2537,7 +2537,8 @@ def compute_links(
         max_vl_distance: max distance for 'voiceleading' links
         reduce_transitive: drop the links that a chain of others implies. For links
             that have a direction ('subset', 'subset_kh' or a callable); with the
-            other kinds, which hold both ways, it raises a ValueError.
+            other kinds, which hold both ways, it raises a ValueError. So it does for
+            'subset' when two voicings have the same pitch classes.
         warning_threshold: threshold for warning about large computations
 
     Returns:
@@ -2589,7 +2590,14 @@ def compute_links(
     ]
 
     if reduce_transitive:
-        adjacency_idx = transitive_reduction_links(adjacency_idx, require_dag=True)
+        try:
+            adjacency_idx = transitive_reduction_links(adjacency_idx, require_dag=True)
+        except ValueError as e:
+            raise ValueError(
+                "reduce_transitive needs links that never lead back to the same chord. "
+                "Two voicings with the same pitch classes are subsets of each other: "
+                "keep one of them in the table."
+            ) from e
 
     return [[ids[j] for j in js] for js in adjacency_idx]
 

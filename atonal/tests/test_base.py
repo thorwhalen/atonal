@@ -713,3 +713,10 @@ def test_reduce_transitive_is_refused_for_links_that_hold_both_ways(kind):
     assert compute_links(rows, kind=kind) == [[1], [0]]
     with pytest.raises(ValueError, match=f"direction.*{kind}"):
         compute_links(rows, kind=kind, reduce_transitive=True)
+
+
+def test_reduce_transitive_says_why_two_voicings_of_a_chord_are_refused():
+    rows = [{"id_": i, "voicing": v} for i, v in enumerate([(0, 4, 7), (0, 7, 16)])]
+    assert compute_links(rows, kind="subset") == [[1], [0]]
+    with pytest.raises(ValueError, match="same pitch classes"):
+        compute_links(rows, kind="subset", reduce_transitive=True)
